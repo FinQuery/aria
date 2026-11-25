@@ -1,0 +1,54 @@
+[2026-07-24T12:03:45.523+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-24T12:03:45.538+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_asia_test_01.run_silver_daily_asia scheduled__2025-01-22T15:00:00+00:00 [queued]>
+[2026-07-24T12:03:45.544+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_asia_test_01.run_silver_daily_asia scheduled__2025-01-22T15:00:00+00:00 [queued]>
+[2026-07-24T12:03:45.544+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-07-24T12:03:45.551+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_asia> on 2025-01-22 15:00:00+00:00
+[2026-07-24T12:03:45.555+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=70776) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-07-24T12:03:45.556+0000] {standard_task_runner.py:72} INFO - Started process 70779 to run task
+[2026-07-24T12:03:45.556+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_asia_test_01', 'run_silver_daily_asia', 'scheduled__2025-01-22T15:00:00+00:00', '--job-id', '1272', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmppjvj1mv1']
+[2026-07-24T12:03:45.557+0000] {standard_task_runner.py:105} INFO - Job 1272: Subtask run_silver_daily_asia
+[2026-07-24T12:03:45.593+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_asia_test_01.run_silver_daily_asia scheduled__2025-01-22T15:00:00+00:00 [running]> on host 4f68689b95db
+[2026-07-24T12:03:45.649+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_asia_test_01' AIRFLOW_CTX_TASK_ID='run_silver_daily_asia' AIRFLOW_CTX_EXECUTION_DATE='2025-01-22T15:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-01-22T15:00:00+00:00'
+[2026-07-24T12:03:45.650+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-24T12:03:45.660+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-24T12:03:45.660+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-07-24T12:03:45.666+0000] {subprocess.py:86} INFO - Output:
+[2026-07-24T12:03:46.454+0000] {subprocess.py:93} INFO - [90m[2026-07-24 21:03:46][0m [32m INFO  [0m | SilverPipeline       | [90m[2d4c5eae][0m [silver_daily_asia] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-07-24T12:03:46.455+0000] {subprocess.py:93} INFO - [90m[2026-07-24 21:03:46][0m [32m INFO  [0m | SilverPipeline       | [90m[2d4c5eae][0m [silver_daily_asia] Silver ETL 파이프라인을 시작합니다. (기준일: 20250122 (수))
+[2026-07-24T12:03:46.611+0000] {subprocess.py:93} INFO - [90m[2026-07-24 21:03:46][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[2d4c5eae][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://localstack:4566)
+[2026-07-24T12:04:19.038+0000] {local_task_job_runner.py:127} ERROR - Received SIGTERM. Terminating subprocesses
+[2026-07-24T12:04:19.064+0000] {process_utils.py:132} INFO - Sending 15 to group 70779. PIDs of all processes in the group: [70786, 70779]
+[2026-07-24T12:04:19.067+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 70779
+[2026-07-24T12:04:19.069+0000] {taskinstance.py:3092} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-07-24T12:04:19.071+0000] {subprocess.py:104} INFO - Sending SIGTERM signal to process group
+[2026-07-24T12:04:19.089+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 240, in execute
+    result = self.subprocess_hook.run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/hooks/subprocess.py", line 91, in run_command
+    for raw_line in iter(self.sub_process.stdout.readline, b""):
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3094, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2026-07-24T12:04:19.102+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=daily_asia_test_01, task_id=run_silver_daily_asia, run_id=scheduled__2025-01-22T15:00:00+00:00, execution_date=20250122T150000, start_date=20260724T120345, end_date=20260724T120419
+[2026-07-24T12:04:19.120+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-24T12:04:19.125+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=70779, status='terminated', exitcode=2) (70779) terminated with exit code 2
+[2026-07-24T12:04:19.126+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=70786, status='terminated', started='12:03:45') (70786) terminated with exit code None
+[2026-07-24T12:04:19.127+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 143
+[2026-07-24T12:04:19.158+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-24T12:04:20.582+0000] {standard_task_runner.py:217} INFO - Process not found (most likely exited), stop collecting metrics
+[2026-07-24T12:04:20.706+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

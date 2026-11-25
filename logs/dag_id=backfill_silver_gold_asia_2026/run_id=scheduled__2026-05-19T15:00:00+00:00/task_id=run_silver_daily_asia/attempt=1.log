@@ -1,0 +1,34 @@
+[2026-08-24T13:42:55.233+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-08-24T13:42:55.249+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: backfill_silver_gold_asia_2026.run_silver_daily_asia scheduled__2026-05-19T15:00:00+00:00 [queued]>
+[2026-08-24T13:42:55.254+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: backfill_silver_gold_asia_2026.run_silver_daily_asia scheduled__2026-05-19T15:00:00+00:00 [queued]>
+[2026-08-24T13:42:55.255+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-08-24T13:42:55.262+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_asia> on 2026-05-19 15:00:00+00:00
+[2026-08-24T13:42:55.266+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=73030) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-08-24T13:42:55.266+0000] {standard_task_runner.py:72} INFO - Started process 73048 to run task
+[2026-08-24T13:42:55.266+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'backfill_silver_gold_asia_2026', 'run_silver_daily_asia', 'scheduled__2026-05-19T15:00:00+00:00', '--job-id', '48089', '--raw', '--subdir', 'DAGS_FOLDER/backfill_silver_gold.py', '--cfg-path', '/tmp/tmp2hxswbq_']
+[2026-08-24T13:42:55.268+0000] {standard_task_runner.py:105} INFO - Job 48089: Subtask run_silver_daily_asia
+[2026-08-24T13:42:55.302+0000] {task_command.py:467} INFO - Running <TaskInstance: backfill_silver_gold_asia_2026.run_silver_daily_asia scheduled__2026-05-19T15:00:00+00:00 [running]> on host 7cc7e079a7ad
+[2026-08-24T13:42:55.359+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='backfill_silver_gold_asia_2026' AIRFLOW_CTX_TASK_ID='run_silver_daily_asia' AIRFLOW_CTX_EXECUTION_DATE='2026-05-19T15:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-19T15:00:00+00:00'
+[2026-08-24T13:42:55.359+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-08-24T13:42:55.367+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-08-24T13:42:55.368+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-08-24T13:42:55.373+0000] {subprocess.py:86} INFO - Output:
+[2026-08-24T13:42:56.182+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:56][0m [32m INFO  [0m | SilverPipeline       | [90m[cdc8456a][0m [silver_daily_asia] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-08-24T13:42:56.182+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:56][0m [32m INFO  [0m | SilverPipeline       | [90m[cdc8456a][0m [silver_daily_asia] Silver ETL 파이프라인을 시작합니다. (기준일: 20260519 (화))
+[2026-08-24T13:42:56.342+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:56][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[cdc8456a][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://minio:9000)
+[2026-08-24T13:42:58.264+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:58][0m [32m INFO  [0m | ReaderService        | [90m[cdc8456a][0m [1;94m[Reader 요약 리포트] 총 117건 중 성공 117건(빈값 0건), 실패 0건[0m
+[2026-08-24T13:42:58.264+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:58][0m [32m INFO  [0m | TransformerService   | [90m[cdc8456a][0m [1;94m[Transformer 요약 리포트] 총 117 건 중 성공 117건(빈값 0건), 실패 0건[0m
+[2026-08-24T13:42:59.103+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:59][0m [32m INFO  [0m | BuilderService       | [90m[cdc8456a][0m [1;94m[Builder 요약 리포트] 총 117개 지표 병합 완료: 1 Rows x 968 Cols (Key: trade_date)[0m
+[2026-08-24T13:42:59.127+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:59][0m [32m INFO  [0m | S3ParquetLoader      | [90m[cdc8456a][0m S3ParquetLoader 초기화 (Bucket: data-pipeline-silver, Prefix: silver/market_data, Partitioning: ['year', 'month', 'day'])
+[2026-08-24T13:42:59.547+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:59][0m [32m INFO  [0m | S3ParquetLoader      | [90m[cdc8456a][0m S3ParquetLoader: S3에 Parquet 파일로 성공적으로 적재되었습니다. (Path: s3://data-pipeline-silver/silver/market_data/silver_daily_asia)
+[2026-08-24T13:42:59.548+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:59][0m [32m INFO  [0m | LoaderService        | [90m[cdc8456a][0m [1;94m[Loader 요약 리포트] 총 1건 중 성공 1건, 실패 0건[0m
+[2026-08-24T13:42:59.548+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:59][0m [32m INFO  [0m | LoaderService        | [90m[cdc8456a][0m [물리적 S3 데이터 적재 완료 타겟 경로 목록]
+[2026-08-24T13:42:59.549+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:59][0m [32m INFO  [0m | LoaderService        | [90m[cdc8456a][0m   - Target URI: s3://data-pipeline-silver/silver/market_data/silver_daily_asia (Partition Columns: ['year', 'month', 'day'])
+[2026-08-24T13:42:59.549+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:59][0m [32m INFO  [0m | SilverPipeline       | [90m[cdc8456a][0m [1;94m[Silver Pipeline 요약 리포트] 총 117건 중 [성공: 117건 / 스킵: 0건 / 실패: 0건][0m
+[2026-08-24T13:42:59.550+0000] {subprocess.py:93} INFO - [90m[2026-08-24 22:42:59][0m [32m INFO  [0m | SilverPipeline       | [90m[cdc8456a][0m [silver_daily_asia] SilverPipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 3.3683초)
+[2026-08-24T13:42:59.727+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-08-24T13:42:59.746+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-08-24T13:42:59.746+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=backfill_silver_gold_asia_2026, task_id=run_silver_daily_asia, run_id=scheduled__2026-05-19T15:00:00+00:00, execution_date=20260519T150000, start_date=20260824T134255, end_date=20260824T134259
+[2026-08-24T13:42:59.754+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-08-24T13:42:59.771+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-08-24T13:42:59.771+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

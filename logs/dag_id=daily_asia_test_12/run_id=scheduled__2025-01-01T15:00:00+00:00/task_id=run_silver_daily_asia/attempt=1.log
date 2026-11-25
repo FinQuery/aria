@@ -1,0 +1,185 @@
+[2026-07-14T05:49:28.231+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-14T05:49:28.245+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_asia_test_12.run_silver_daily_asia scheduled__2025-01-01T15:00:00+00:00 [queued]>
+[2026-07-14T05:49:28.251+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_asia_test_12.run_silver_daily_asia scheduled__2025-01-01T15:00:00+00:00 [queued]>
+[2026-07-14T05:49:28.251+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-07-14T05:49:28.260+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_asia> on 2025-01-01 15:00:00+00:00
+[2026-07-14T05:49:28.266+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=30736) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-07-14T05:49:28.267+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_asia_test_12', 'run_silver_daily_asia', 'scheduled__2025-01-01T15:00:00+00:00', '--job-id', '109', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmppcjorukm']
+[2026-07-14T05:49:28.269+0000] {standard_task_runner.py:72} INFO - Started process 30738 to run task
+[2026-07-14T05:49:28.269+0000] {standard_task_runner.py:105} INFO - Job 109: Subtask run_silver_daily_asia
+[2026-07-14T05:49:28.308+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_asia_test_12.run_silver_daily_asia scheduled__2025-01-01T15:00:00+00:00 [running]> on host aec72f84cf6b
+[2026-07-14T05:49:28.365+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_asia_test_12' AIRFLOW_CTX_TASK_ID='run_silver_daily_asia' AIRFLOW_CTX_EXECUTION_DATE='2025-01-01T15:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-01-01T15:00:00+00:00'
+[2026-07-14T05:49:28.366+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-14T05:49:28.375+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-14T05:49:28.375+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-07-14T05:49:28.380+0000] {subprocess.py:86} INFO - Output:
+[2026-07-14T05:49:29.107+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:29][0m [32m INFO  [0m | SilverPipeline       | [90m[836b19aa][0m [silver_daily_asia] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-07-14T05:49:29.108+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:29][0m [32m INFO  [0m | SilverPipeline       | [90m[836b19aa][0m [silver_daily_asia] Silver ETL 파이프라인을 시작합니다. (기준일: 20250101 (수))
+[2026-07-14T05:49:29.256+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:29][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[836b19aa][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://localstack:4566)
+[2026-07-14T05:49:31.449+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:31][0m [32m INFO  [0m | ReaderService        | [90m[836b19aa][0m [1;94m[Reader 요약 리포트] 총 117건 중 성공 117건(빈값 0건), 실패 0건[0m
+[2026-07-14T05:49:31.450+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:31][0m [32m INFO  [0m | TransformerService   | [90m[836b19aa][0m [1;94m[Transformer 요약 리포트] 총 117 건 중 성공 117건(빈값 0건), 실패 0건[0m
+[2026-07-14T05:49:32.148+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [32m INFO  [0m | BuilderService       | [90m[836b19aa][0m [1;94m[Builder 요약 리포트] 총 117개 지표 병합 완료: 1 Rows x 941 Cols (Key: trade_date)[0m
+[2026-07-14T05:49:32.173+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [32m INFO  [0m | S3ParquetLoader      | [90m[836b19aa][0m S3ParquetLoader 초기화 (Bucket: data-pipeline-silver, Prefix: silver/market_data, Partitioning: ['year', 'month', 'day'])
+[2026-07-14T05:49:32.608+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [32m INFO  [0m | S3ParquetLoader      | [90m[836b19aa][0m S3ParquetLoader: S3에 Parquet 파일로 성공적으로 적재되었습니다. (Path: s3://data-pipeline-silver/silver/market_data)
+[2026-07-14T05:49:32.609+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [32m INFO  [0m | LoaderService        | [90m[836b19aa][0m [1;94m[Loader 요약 리포트] 총 1건 중 성공 1건, 실패 0건[0m
+[2026-07-14T05:49:32.609+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [32m INFO  [0m | LoaderService        | [90m[836b19aa][0m [물리적 S3 데이터 적재 완료 타겟 경로 목록]
+[2026-07-14T05:49:32.609+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [32m INFO  [0m | LoaderService        | [90m[836b19aa][0m   - Target URI: s3://data-pipeline-silver/silver/market_data (Partition Columns: ['year', 'month', 'day'])
+[2026-07-14T05:49:32.610+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [32m INFO  [0m | SilverPipeline       | [90m[836b19aa][0m [1;94m[Silver Pipeline 요약 리포트] 총 117건 중 [성공: 90건 / 스킵: 27건 / 실패: 0건][0m
+[2026-07-14T05:49:32.610+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_call_1d_all_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.610+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_call_1d_broker_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.610+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_call_1d_bank_sec_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.610+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_kofr_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.611+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_koribor_3m_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.611+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_koribor_6m_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.611+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_koribor_12m_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.611+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_cd_91d_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.611+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_cp_91d_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.611+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_nhb_1_5y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.612+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_ktb_1y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.612+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_ktb_2y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.612+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_ktb_3y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.612+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_ktb_5y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.612+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_ktb_10y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.612+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_ktb_20y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.612+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_ktb_30y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.613+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_ktb_50y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.613+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_msb_91d_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.613+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_msb_1y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.613+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_msb_2y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.613+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_kdb_1y_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.613+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_cb_3y_aa_minus_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.613+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_cb_3y_bbb_minus_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.614+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_cb_3y_aa_minus_minpyung_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.614+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_mmf_7d_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.614+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [33mWARNING[0m | SilverPipeline       | [90m[836b19aa][0m [33m데이터 스킵 대상 Job ID: ecos_cma_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-14T05:49:32.616+0000] {subprocess.py:93} INFO - [90m[2026-07-14 14:49:32][0m [32m INFO  [0m | SilverPipeline       | [90m[836b19aa][0m [silver_daily_asia] SilverPipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 3.5086초)
+[2026-07-14T05:49:32.872+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-07-14T05:49:32.895+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-14T05:49:32.896+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_asia_test_12, task_id=run_silver_daily_asia, run_id=scheduled__2025-01-01T15:00:00+00:00, execution_date=20250101T150000, start_date=20260714T054928, end_date=20260714T054932
+[2026-07-14T05:49:32.905+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-14T05:49:32.923+0000] {taskinstance.py:3900} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-07-14T05:49:32.924+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-07-22T15:20:36.227+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-22T15:20:36.244+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_asia_test_12.run_silver_daily_asia scheduled__2025-01-01T15:00:00+00:00 [queued]>
+[2026-07-22T15:20:36.251+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_asia_test_12.run_silver_daily_asia scheduled__2025-01-01T15:00:00+00:00 [queued]>
+[2026-07-22T15:20:36.251+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-07-22T15:20:36.264+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_asia> on 2025-01-01 15:00:00+00:00
+[2026-07-22T15:20:36.270+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=38749) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-07-22T15:20:36.271+0000] {standard_task_runner.py:72} INFO - Started process 38750 to run task
+[2026-07-22T15:20:36.270+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_asia_test_12', 'run_silver_daily_asia', 'scheduled__2025-01-01T15:00:00+00:00', '--job-id', '233', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmpl3af5fpg']
+[2026-07-22T15:20:36.272+0000] {standard_task_runner.py:105} INFO - Job 233: Subtask run_silver_daily_asia
+[2026-07-22T15:20:36.310+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_asia_test_12.run_silver_daily_asia scheduled__2025-01-01T15:00:00+00:00 [running]> on host 1f84f6291ad5
+[2026-07-22T15:20:36.364+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_asia_test_12' AIRFLOW_CTX_TASK_ID='run_silver_daily_asia' AIRFLOW_CTX_EXECUTION_DATE='2025-01-01T15:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-01-01T15:00:00+00:00'
+[2026-07-22T15:20:36.365+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-22T15:20:36.374+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-22T15:20:36.375+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-07-22T15:20:36.381+0000] {subprocess.py:86} INFO - Output:
+[2026-07-22T15:20:37.133+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:37][0m [32m INFO  [0m | SilverPipeline       | [90m[17cb38f0][0m [silver_daily_asia] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-07-22T15:20:37.133+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:37][0m [32m INFO  [0m | SilverPipeline       | [90m[17cb38f0][0m [silver_daily_asia] Silver ETL 파이프라인을 시작합니다. (기준일: 20250101 (수))
+[2026-07-22T15:20:37.284+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:37][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[17cb38f0][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://localstack:4566)
+[2026-07-22T15:20:40.377+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:40][0m [32m INFO  [0m | ReaderService        | [90m[17cb38f0][0m [1;94m[Reader 요약 리포트] 총 117건 중 성공 117건(빈값 0건), 실패 0건[0m
+[2026-07-22T15:20:40.377+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:40][0m [32m INFO  [0m | TransformerService   | [90m[17cb38f0][0m [1;94m[Transformer 요약 리포트] 총 117 건 중 성공 117건(빈값 0건), 실패 0건[0m
+[2026-07-22T15:20:41.265+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:41][0m [32m INFO  [0m | BuilderService       | [90m[17cb38f0][0m [1;94m[Builder 요약 리포트] 총 117개 지표 병합 완료: 1 Rows x 941 Cols (Key: trade_date)[0m
+[2026-07-22T15:20:41.291+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:41][0m [31m ERROR [0m | LoaderService        | [90m[17cb38f0][0m [31m[LoaderService.execute_load] FAILED | Time: 0.0000s | Type: ConfigurationError | Retry: False [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-22T15:20:41.297+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:41][0m [1;31mCRITICAL[0m | SilverPipeline       | [90m[17cb38f0][0m [1;31m[silver_daily_asia] Silver 오케스트레이터 내부에서 예측하지 못한 치명적 시스템 에러 발생: [ConfigurationError] Loader 타겟 's3_pa... [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-22T15:20:41.299+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:41][0m [32m INFO  [0m | SilverPipeline       | [90m[17cb38f0][0m [silver_daily_asia] SilverPipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 4.1660초)
+[2026-07-22T15:20:41.299+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:20:41][0m [31m ERROR [0m | Main                 | [90m[17cb38f0][0m [31m[main] FAILED | Time: 4.4410s | Type: ETLError | Retry: False [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-22T15:20:41.302+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-22T15:20:41.304+0000] {subprocess.py:93} INFO -   File "/opt/***/src/common/decorators/log_decorator.py", line 332, in wrapper
+[2026-07-22T15:20:41.304+0000] {subprocess.py:93} INFO -     result = await func(*args, **kwargs)
+[2026-07-22T15:20:41.304+0000] {subprocess.py:93} INFO -              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-07-22T15:20:41.304+0000] {subprocess.py:93} INFO -   File "/opt/***/src/main.py", line 85, in main
+[2026-07-22T15:20:41.305+0000] {subprocess.py:93} INFO -     raise RuntimeError(
+[2026-07-22T15:20:41.306+0000] {subprocess.py:93} INFO - RuntimeError: [silver_daily_asia] 파이프라인 내부 가동 중 치명적 배치 오류가 발생했습니다. 상태코드: CRITICAL_SYSTEM_ERROR, 에러상세: {'error_type': 'ETLError', 'message': "Silver 파이프라인 시스템 런타임 크래시: [ConfigurationError] Loader 타겟 's3_parquet'을 찾을 수 없습니다.", 'details': {}, 'should_retry': False, 'cause': None}
+[2026-07-22T15:20:41.306+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:20:41.306+0000] {subprocess.py:93} INFO - During handling of the above exception, another exception occurred:
+[2026-07-22T15:20:41.306+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:20:41.307+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-22T15:20:41.307+0000] {subprocess.py:93} INFO -   File "<frozen runpy>", line 198, in _run_module_as_main
+[2026-07-22T15:20:41.307+0000] {subprocess.py:93} INFO -   File "<frozen runpy>", line 88, in _run_code
+[2026-07-22T15:20:41.307+0000] {subprocess.py:93} INFO -   File "/opt/***/src/main.py", line 92, in <module>
+[2026-07-22T15:20:41.308+0000] {subprocess.py:93} INFO -     asyncio.run(main())
+[2026-07-22T15:20:41.308+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/asyncio/runners.py", line 194, in run
+[2026-07-22T15:20:41.308+0000] {subprocess.py:93} INFO -     return runner.run(main)
+[2026-07-22T15:20:41.308+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^
+[2026-07-22T15:20:41.308+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+[2026-07-22T15:20:41.308+0000] {subprocess.py:93} INFO -     return self._loop.run_until_complete(task)
+[2026-07-22T15:20:41.308+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-07-22T15:20:41.309+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+[2026-07-22T15:20:41.309+0000] {subprocess.py:93} INFO -     return future.result()
+[2026-07-22T15:20:41.309+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^
+[2026-07-22T15:20:41.309+0000] {subprocess.py:93} INFO -   File "/opt/***/src/common/decorators/log_decorator.py", line 352, in wrapper
+[2026-07-22T15:20:41.309+0000] {subprocess.py:93} INFO -     raise e
+[2026-07-22T15:20:41.310+0000] {subprocess.py:93} INFO - src.common.exceptions.ETLError: [ETLError] main 실행 중 예기치 못한 오류 발생 (Caused by: RuntimeError)
+[2026-07-22T15:20:41.435+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-07-22T15:20:41.447+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 249, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-07-22T15:20:41.453+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=daily_asia_test_12, task_id=run_silver_daily_asia, run_id=scheduled__2025-01-01T15:00:00+00:00, execution_date=20250101T150000, start_date=20260722T152036, end_date=20260722T152041
+[2026-07-22T15:20:41.465+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-22T15:20:41.466+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 233 for task run_silver_daily_asia (Bash command failed. The command returned a non-zero exit code 1.; 38750)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 249, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-07-22T15:20:41.471+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-07-22T15:20:41.490+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-22T15:20:41.491+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

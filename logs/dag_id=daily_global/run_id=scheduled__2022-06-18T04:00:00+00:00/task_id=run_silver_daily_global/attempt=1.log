@@ -1,0 +1,185 @@
+[2026-07-29T09:03:14.366+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-29T09:03:14.385+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-07-29T09:03:14.391+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-07-29T09:03:14.392+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-07-29T09:03:14.400+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_global> on 2022-06-18 04:00:00+00:00
+[2026-07-29T09:03:14.405+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=11619) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-07-29T09:03:14.406+0000] {standard_task_runner.py:72} INFO - Started process 11622 to run task
+[2026-07-29T09:03:14.406+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_global', 'run_silver_daily_global', 'scheduled__2022-06-18T04:00:00+00:00', '--job-id', '952', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmpbpag3vsx']
+[2026-07-29T09:03:14.411+0000] {standard_task_runner.py:105} INFO - Job 952: Subtask run_silver_daily_global
+[2026-07-29T09:03:14.450+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [running]> on host fc4384263ae4
+[2026-07-29T09:03:14.513+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_global' AIRFLOW_CTX_TASK_ID='run_silver_daily_global' AIRFLOW_CTX_EXECUTION_DATE='2022-06-18T04:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2022-06-18T04:00:00+00:00'
+[2026-07-29T09:03:14.514+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-29T09:03:14.523+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-29T09:03:14.526+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-07-29T09:03:14.533+0000] {subprocess.py:86} INFO - Output:
+[2026-07-29T09:03:15.432+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:15][0m [32m INFO  [0m | SilverPipeline       | [90m[33443878][0m [silver_daily_global] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-07-29T09:03:15.433+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:15][0m [32m INFO  [0m | SilverPipeline       | [90m[33443878][0m [silver_daily_global] Silver ETL 파이프라인을 시작합니다. (기준일: 20220617 (금))
+[2026-07-29T09:03:15.606+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:15][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[33443878][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://localstack:4566)
+[2026-07-29T09:03:35.535+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:35][0m [33mWARNING[0m | S3ZstdStreamingReader | [90m[33443878][0m [33m[S3_BRONZE_READER] 지정된 파티션(bronze/market_data/provider=kis/job=kis_dow_jones_tires_daily/year=2022/m... [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-29T09:03:51.576+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:51][0m [32m INFO  [0m | ReaderService        | [90m[33443878][0m [1;94m[Reader 요약 리포트] 총 71건 중 성공 71건(빈값 0건), 실패 0건[0m
+[2026-07-29T09:03:51.578+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:51][0m [32m INFO  [0m | TransformerService   | [90m[33443878][0m [1;94m[Transformer 요약 리포트] 총 72 건 중 성공 71건(빈값 1건), 실패 0건[0m
+[2026-07-29T09:03:51.578+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:51][0m [33mWARNING[0m | TransformerService   | [90m[33443878][0m [33m[KISTRANSFORMER] 변환 후 데이터 공백 감지 (빈값) - Job ID: kis_dow_jones_tires_daily [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-29T09:03:52.128+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [32m INFO  [0m | BuilderService       | [90m[33443878][0m [1;94m[Builder 요약 리포트] 총 72개 지표 병합 완료: 1 Rows x 585 Cols (Key: trade_date)[0m
+[2026-07-29T09:03:52.155+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [32m INFO  [0m | S3ParquetLoader      | [90m[33443878][0m S3ParquetLoader 초기화 (Bucket: data-pipeline-silver, Prefix: silver/market_data, Partitioning: ['year', 'month', 'day'])
+[2026-07-29T09:03:52.666+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [32m INFO  [0m | S3ParquetLoader      | [90m[33443878][0m S3ParquetLoader: S3에 Parquet 파일로 성공적으로 적재되었습니다. (Path: s3://data-pipeline-silver/silver/market_data)
+[2026-07-29T09:03:52.667+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [32m INFO  [0m | LoaderService        | [90m[33443878][0m [1;94m[Loader 요약 리포트] 총 1건 중 성공 1건, 실패 0건[0m
+[2026-07-29T09:03:52.667+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [32m INFO  [0m | LoaderService        | [90m[33443878][0m [물리적 S3 데이터 적재 완료 타겟 경로 목록]
+[2026-07-29T09:03:52.667+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [32m INFO  [0m | LoaderService        | [90m[33443878][0m   - Target URI: s3://data-pipeline-silver/silver/market_data (Partition Columns: ['year', 'month', 'day'])
+[2026-07-29T09:03:52.667+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [32m INFO  [0m | SilverPipeline       | [90m[33443878][0m [1;94m[Silver Pipeline 요약 리포트] 총 72건 중 [성공: 71건 / 스킵: 1건 / 실패: 0건][0m
+[2026-07-29T09:03:52.668+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [33mWARNING[0m | SilverPipeline       | [90m[33443878][0m [33m데이터 스킵 대상 Job ID: kis_dow_jones_tires_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-07-29T09:03:52.669+0000] {subprocess.py:93} INFO - [90m[2026-07-29 18:03:52][0m [32m INFO  [0m | SilverPipeline       | [90m[33443878][0m [silver_daily_global] SilverPipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 37.2365초)
+[2026-07-29T09:03:52.924+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-07-29T09:03:52.957+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-29T09:03:52.958+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_global, task_id=run_silver_daily_global, run_id=scheduled__2022-06-18T04:00:00+00:00, execution_date=20220618T040000, start_date=20260729T090314, end_date=20260729T090352
+[2026-07-29T09:03:52.970+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-29T09:03:52.992+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-29T09:03:52.993+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-08-04T10:02:49.262+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-08-04T10:02:49.279+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-08-04T10:02:49.284+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-08-04T10:02:49.284+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-08-04T10:02:49.291+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_global> on 2022-06-18 04:00:00+00:00
+[2026-08-04T10:02:49.295+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=40547) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-08-04T10:02:49.295+0000] {standard_task_runner.py:72} INFO - Started process 40548 to run task
+[2026-08-04T10:02:49.295+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_global', 'run_silver_daily_global', 'scheduled__2022-06-18T04:00:00+00:00', '--job-id', '960', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmpvvjhxr1g']
+[2026-08-04T10:02:49.297+0000] {standard_task_runner.py:105} INFO - Job 960: Subtask run_silver_daily_global
+[2026-08-04T10:02:49.329+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [running]> on host 07c38d5060c8
+[2026-08-04T10:02:49.382+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_global' AIRFLOW_CTX_TASK_ID='run_silver_daily_global' AIRFLOW_CTX_EXECUTION_DATE='2022-06-18T04:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2022-06-18T04:00:00+00:00'
+[2026-08-04T10:02:49.382+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-08-04T10:02:49.390+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-08-04T10:02:49.390+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-08-04T10:02:49.395+0000] {subprocess.py:86} INFO - Output:
+[2026-08-04T10:02:50.129+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:02:50][0m [32m INFO  [0m | SilverPipeline       | [90m[5fcbbc64][0m [silver_daily_global] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-08-04T10:02:50.130+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:02:50][0m [32m INFO  [0m | SilverPipeline       | [90m[5fcbbc64][0m [silver_daily_global] Silver ETL 파이프라인을 시작합니다. (기준일: 20220617 (금))
+[2026-08-04T10:02:50.283+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:02:50][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[5fcbbc64][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://localstack:4566)
+[2026-08-04T10:03:08.934+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:08][0m [33mWARNING[0m | S3ZstdStreamingReader | [90m[5fcbbc64][0m [33m[S3_BRONZE_READER] 지정된 파티션(bronze/market_data/provider=kis/job=kis_dow_jones_tires_daily/year=2022/m... [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-04T10:03:21.276+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:21][0m [32m INFO  [0m | ReaderService        | [90m[5fcbbc64][0m [1;94m[Reader 요약 리포트] 총 71건 중 성공 71건(빈값 0건), 실패 0건[0m
+[2026-08-04T10:03:21.277+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:21][0m [32m INFO  [0m | TransformerService   | [90m[5fcbbc64][0m [1;94m[Transformer 요약 리포트] 총 72 건 중 성공 71건(빈값 1건), 실패 0건[0m
+[2026-08-04T10:03:21.277+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:21][0m [33mWARNING[0m | TransformerService   | [90m[5fcbbc64][0m [33m[KISTRANSFORMER] 변환 후 데이터 공백 감지 (빈값) - Job ID: kis_dow_jones_tires_daily [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-04T10:03:21.824+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:21][0m [32m INFO  [0m | BuilderService       | [90m[5fcbbc64][0m [1;94m[Builder 요약 리포트] 총 72개 지표 병합 완료: 1 Rows x 585 Cols (Key: trade_date)[0m
+[2026-08-04T10:03:21.850+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:21][0m [32m INFO  [0m | S3ParquetLoader      | [90m[5fcbbc64][0m S3ParquetLoader 초기화 (Bucket: data-pipeline-silver, Prefix: silver/market_data, Partitioning: ['year', 'month', 'day'])
+[2026-08-04T10:03:22.366+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:22][0m [32m INFO  [0m | S3ParquetLoader      | [90m[5fcbbc64][0m S3ParquetLoader: S3에 Parquet 파일로 성공적으로 적재되었습니다. (Path: s3://data-pipeline-silver/silver/market_data)
+[2026-08-04T10:03:22.367+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:22][0m [32m INFO  [0m | LoaderService        | [90m[5fcbbc64][0m [1;94m[Loader 요약 리포트] 총 1건 중 성공 1건, 실패 0건[0m
+[2026-08-04T10:03:22.367+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:22][0m [32m INFO  [0m | LoaderService        | [90m[5fcbbc64][0m [물리적 S3 데이터 적재 완료 타겟 경로 목록]
+[2026-08-04T10:03:22.368+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:22][0m [32m INFO  [0m | LoaderService        | [90m[5fcbbc64][0m   - Target URI: s3://data-pipeline-silver/silver/market_data (Partition Columns: ['year', 'month', 'day'])
+[2026-08-04T10:03:22.368+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:22][0m [32m INFO  [0m | SilverPipeline       | [90m[5fcbbc64][0m [1;94m[Silver Pipeline 요약 리포트] 총 72건 중 [성공: 71건 / 스킵: 1건 / 실패: 0건][0m
+[2026-08-04T10:03:22.368+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:22][0m [33mWARNING[0m | SilverPipeline       | [90m[5fcbbc64][0m [33m데이터 스킵 대상 Job ID: kis_dow_jones_tires_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-04T10:03:22.369+0000] {subprocess.py:93} INFO - [90m[2026-08-04 19:03:22][0m [32m INFO  [0m | SilverPipeline       | [90m[5fcbbc64][0m [silver_daily_global] SilverPipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 32.2401초)
+[2026-08-04T10:03:22.565+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-08-04T10:03:22.585+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-08-04T10:03:22.586+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_global, task_id=run_silver_daily_global, run_id=scheduled__2022-06-18T04:00:00+00:00, execution_date=20220618T040000, start_date=20260804T100249, end_date=20260804T100322
+[2026-08-04T10:03:22.596+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-08-04T10:03:22.612+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-08-04T10:03:22.613+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-08-15T15:43:14.101+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-08-15T15:43:14.117+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-08-15T15:43:14.122+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-08-15T15:43:14.122+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-08-15T15:43:14.129+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_global> on 2022-06-18 04:00:00+00:00
+[2026-08-15T15:43:14.133+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=38024) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-08-15T15:43:14.134+0000] {standard_task_runner.py:72} INFO - Started process 38025 to run task
+[2026-08-15T15:43:14.134+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_global', 'run_silver_daily_global', 'scheduled__2022-06-18T04:00:00+00:00', '--job-id', '947', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmpuc57xrok']
+[2026-08-15T15:43:14.135+0000] {standard_task_runner.py:105} INFO - Job 947: Subtask run_silver_daily_global
+[2026-08-15T15:43:14.169+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [running]> on host 3cf24d872956
+[2026-08-15T15:43:14.226+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_global' AIRFLOW_CTX_TASK_ID='run_silver_daily_global' AIRFLOW_CTX_EXECUTION_DATE='2022-06-18T04:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2022-06-18T04:00:00+00:00'
+[2026-08-15T15:43:14.228+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-08-15T15:43:14.236+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-08-15T15:43:14.237+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-08-15T15:43:14.243+0000] {subprocess.py:86} INFO - Output:
+[2026-08-15T15:43:14.972+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:14][0m [32m INFO  [0m | SilverPipeline       | [90m[423bcf96][0m [silver_daily_global] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-08-15T15:43:14.972+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:14][0m [32m INFO  [0m | SilverPipeline       | [90m[423bcf96][0m [silver_daily_global] Silver ETL 파이프라인을 시작합니다. (기준일: 20220617 (금))
+[2026-08-15T15:43:15.128+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:15][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[423bcf96][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://localstack:4566)
+[2026-08-15T15:43:31.364+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:31][0m [33mWARNING[0m | S3ZstdStreamingReader | [90m[423bcf96][0m [33m[S3_BRONZE_READER] 지정된 파티션(bronze/market_data/provider=kis/job=kis_dow_jones_tires_daily/year=2022/m... [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-15T15:43:42.620+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:42][0m [32m INFO  [0m | ReaderService        | [90m[423bcf96][0m [1;94m[Reader 요약 리포트] 총 71건 중 성공 71건(빈값 0건), 실패 0건[0m
+[2026-08-15T15:43:42.620+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:42][0m [32m INFO  [0m | TransformerService   | [90m[423bcf96][0m [1;94m[Transformer 요약 리포트] 총 72 건 중 성공 71건(빈값 1건), 실패 0건[0m
+[2026-08-15T15:43:42.620+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:42][0m [33mWARNING[0m | TransformerService   | [90m[423bcf96][0m [33m[KISTRANSFORMER] 변환 후 데이터 공백 감지 (빈값) - Job ID: kis_dow_jones_tires_daily [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-15T15:43:43.110+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [32m INFO  [0m | BuilderService       | [90m[423bcf96][0m [1;94m[Builder 요약 리포트] 총 72개 지표 병합 완료: 1 Rows x 585 Cols (Key: trade_date)[0m
+[2026-08-15T15:43:43.135+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [32m INFO  [0m | S3ParquetLoader      | [90m[423bcf96][0m S3ParquetLoader 초기화 (Bucket: data-pipeline-silver, Prefix: silver/market_data, Partitioning: ['year', 'month', 'day'])
+[2026-08-15T15:43:43.804+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [32m INFO  [0m | S3ParquetLoader      | [90m[423bcf96][0m S3ParquetLoader: S3에 Parquet 파일로 성공적으로 적재되었습니다. (Path: s3://data-pipeline-silver/silver/market_data)
+[2026-08-15T15:43:43.805+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [32m INFO  [0m | LoaderService        | [90m[423bcf96][0m [1;94m[Loader 요약 리포트] 총 1건 중 성공 1건, 실패 0건[0m
+[2026-08-15T15:43:43.805+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [32m INFO  [0m | LoaderService        | [90m[423bcf96][0m [물리적 S3 데이터 적재 완료 타겟 경로 목록]
+[2026-08-15T15:43:43.806+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [32m INFO  [0m | LoaderService        | [90m[423bcf96][0m   - Target URI: s3://data-pipeline-silver/silver/market_data (Partition Columns: ['year', 'month', 'day'])
+[2026-08-15T15:43:43.806+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [32m INFO  [0m | SilverPipeline       | [90m[423bcf96][0m [1;94m[Silver Pipeline 요약 리포트] 총 72건 중 [성공: 71건 / 스킵: 1건 / 실패: 0건][0m
+[2026-08-15T15:43:43.806+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [33mWARNING[0m | SilverPipeline       | [90m[423bcf96][0m [33m데이터 스킵 대상 Job ID: kis_dow_jones_tires_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-15T15:43:43.807+0000] {subprocess.py:93} INFO - [90m[2026-08-16 00:43:43][0m [32m INFO  [0m | SilverPipeline       | [90m[423bcf96][0m [silver_daily_global] SilverPipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 28.8356초)
+[2026-08-15T15:43:43.990+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-08-15T15:43:44.010+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-08-15T15:43:44.011+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_global, task_id=run_silver_daily_global, run_id=scheduled__2022-06-18T04:00:00+00:00, execution_date=20220618T040000, start_date=20260815T154314, end_date=20260815T154344
+[2026-08-15T15:43:44.021+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-08-15T15:43:44.039+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-08-15T15:43:44.040+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-08-16T19:48:17.244+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-08-16T19:48:17.259+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-08-16T19:48:17.264+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-08-16T19:48:17.264+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-08-16T19:48:17.271+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_global> on 2022-06-18 04:00:00+00:00
+[2026-08-16T19:48:17.276+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=44692) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-08-16T19:48:17.277+0000] {standard_task_runner.py:72} INFO - Started process 44693 to run task
+[2026-08-16T19:48:17.276+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_global', 'run_silver_daily_global', 'scheduled__2022-06-18T04:00:00+00:00', '--job-id', '990', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmp119v724f']
+[2026-08-16T19:48:17.278+0000] {standard_task_runner.py:105} INFO - Job 990: Subtask run_silver_daily_global
+[2026-08-16T19:48:17.313+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [running]> on host 514e3835a141
+[2026-08-16T19:48:17.367+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_global' AIRFLOW_CTX_TASK_ID='run_silver_daily_global' AIRFLOW_CTX_EXECUTION_DATE='2022-06-18T04:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2022-06-18T04:00:00+00:00'
+[2026-08-16T19:48:17.367+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-08-16T19:48:17.375+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-08-16T19:48:17.375+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-08-16T19:48:17.380+0000] {subprocess.py:86} INFO - Output:
+[2026-08-16T19:48:18.096+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:18][0m [32m INFO  [0m | SilverPipeline       | [90m[1d0528e6][0m [silver_daily_global] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-08-16T19:48:18.097+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:18][0m [32m INFO  [0m | SilverPipeline       | [90m[1d0528e6][0m [silver_daily_global] Silver ETL 파이프라인을 시작합니다. (기준일: 20220617 (금))
+[2026-08-16T19:48:18.247+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:18][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[1d0528e6][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://localstack:4566)
+[2026-08-16T19:48:27.426+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:27][0m [33mWARNING[0m | S3ZstdStreamingReader | [90m[1d0528e6][0m [33m[S3_BRONZE_READER] 지정된 파티션(bronze/market_data/provider=kis/job=kis_dow_jones_tires_daily/year=2022/m... [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-16T19:48:35.877+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:35][0m [32m INFO  [0m | ReaderService        | [90m[1d0528e6][0m [1;94m[Reader 요약 리포트] 총 71건 중 성공 71건(빈값 0건), 실패 0건[0m
+[2026-08-16T19:48:35.877+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:35][0m [32m INFO  [0m | TransformerService   | [90m[1d0528e6][0m [1;94m[Transformer 요약 리포트] 총 72 건 중 성공 71건(빈값 1건), 실패 0건[0m
+[2026-08-16T19:48:35.878+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:35][0m [33mWARNING[0m | TransformerService   | [90m[1d0528e6][0m [33m[KISTRANSFORMER] 변환 후 데이터 공백 감지 (빈값) - Job ID: kis_dow_jones_tires_daily [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-16T19:48:36.352+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [32m INFO  [0m | BuilderService       | [90m[1d0528e6][0m [1;94m[Builder 요약 리포트] 총 72개 지표 병합 완료: 1 Rows x 585 Cols (Key: trade_date)[0m
+[2026-08-16T19:48:36.375+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [32m INFO  [0m | S3ParquetLoader      | [90m[1d0528e6][0m S3ParquetLoader 초기화 (Bucket: data-pipeline-silver, Prefix: silver/market_data, Partitioning: ['year', 'month', 'day'])
+[2026-08-16T19:48:36.800+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [32m INFO  [0m | S3ParquetLoader      | [90m[1d0528e6][0m S3ParquetLoader: S3에 Parquet 파일로 성공적으로 적재되었습니다. (Path: s3://data-pipeline-silver/silver/market_data)
+[2026-08-16T19:48:36.801+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [32m INFO  [0m | LoaderService        | [90m[1d0528e6][0m [1;94m[Loader 요약 리포트] 총 1건 중 성공 1건, 실패 0건[0m
+[2026-08-16T19:48:36.802+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [32m INFO  [0m | LoaderService        | [90m[1d0528e6][0m [물리적 S3 데이터 적재 완료 타겟 경로 목록]
+[2026-08-16T19:48:36.802+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [32m INFO  [0m | LoaderService        | [90m[1d0528e6][0m   - Target URI: s3://data-pipeline-silver/silver/market_data (Partition Columns: ['year', 'month', 'day'])
+[2026-08-16T19:48:36.802+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [32m INFO  [0m | SilverPipeline       | [90m[1d0528e6][0m [1;94m[Silver Pipeline 요약 리포트] 총 72건 중 [성공: 71건 / 스킵: 1건 / 실패: 0건][0m
+[2026-08-16T19:48:36.802+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [33mWARNING[0m | SilverPipeline       | [90m[1d0528e6][0m [33m데이터 스킵 대상 Job ID: kis_dow_jones_tires_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-16T19:48:36.803+0000] {subprocess.py:93} INFO - [90m[2026-08-17 04:48:36][0m [32m INFO  [0m | SilverPipeline       | [90m[1d0528e6][0m [silver_daily_global] SilverPipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 18.7070초)
+[2026-08-16T19:48:37.024+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-08-16T19:48:37.049+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-08-16T19:48:37.049+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_global, task_id=run_silver_daily_global, run_id=scheduled__2022-06-18T04:00:00+00:00, execution_date=20220618T040000, start_date=20260816T194817, end_date=20260816T194837
+[2026-08-16T19:48:37.062+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-08-16T19:48:37.082+0000] {taskinstance.py:3900} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-08-16T19:48:37.083+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-08-17T19:44:55.959+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-08-17T19:44:55.976+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-08-17T19:44:55.983+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [queued]>
+[2026-08-17T19:44:55.983+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-08-17T19:44:55.991+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_silver_daily_global> on 2022-06-18 04:00:00+00:00
+[2026-08-17T19:44:55.996+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=72811) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-08-17T19:44:55.997+0000] {standard_task_runner.py:72} INFO - Started process 72812 to run task
+[2026-08-17T19:44:55.996+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_global', 'run_silver_daily_global', 'scheduled__2022-06-18T04:00:00+00:00', '--job-id', '1183', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmp06nsmoa8']
+[2026-08-17T19:44:55.998+0000] {standard_task_runner.py:105} INFO - Job 1183: Subtask run_silver_daily_global
+[2026-08-17T19:44:56.035+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_global.run_silver_daily_global scheduled__2022-06-18T04:00:00+00:00 [running]> on host 7cc7e079a7ad
+[2026-08-17T19:44:56.092+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_global' AIRFLOW_CTX_TASK_ID='run_silver_daily_global' AIRFLOW_CTX_EXECUTION_DATE='2022-06-18T04:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2022-06-18T04:00:00+00:00'
+[2026-08-17T19:44:56.093+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-08-17T19:44:56.101+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-08-17T19:44:56.101+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-08-17T19:44:56.107+0000] {subprocess.py:86} INFO - Output:
+[2026-08-17T19:44:56.867+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:56][0m [32m INFO  [0m | SilverPipeline       | [90m[e819220d][0m [silver_daily_global] SilverPipeline 리소스 할당 프로세스를 시작합니다.
+[2026-08-17T19:44:56.868+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:56][0m [32m INFO  [0m | SilverPipeline       | [90m[e819220d][0m [silver_daily_global] Silver ETL 파이프라인을 시작합니다. (기준일: 20220617 (금))
+[2026-08-17T19:44:57.028+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:57][0m [32m INFO  [0m | S3ZstdStreamingReader | [90m[e819220d][0m [S3_BRONZE_READER] LocalStack S3 Endpoint로 클라이언트 초기화 (http://minio:9000)
+[2026-08-17T19:44:57.764+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:57][0m [33mWARNING[0m | S3ZstdStreamingReader | [90m[e819220d][0m [33m[S3_BRONZE_READER] 지정된 파티션(bronze/market_data/provider=kis/job=kis_dow_jones_tires_daily/year=2022/m... [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-17T19:44:58.317+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:58][0m [32m INFO  [0m | ReaderService        | [90m[e819220d][0m [1;94m[Reader 요약 리포트] 총 71건 중 성공 71건(빈값 0건), 실패 0건[0m
+[2026-08-17T19:44:58.317+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:58][0m [32m INFO  [0m | TransformerService   | [90m[e819220d][0m [1;94m[Transformer 요약 리포트] 총 72 건 중 성공 71건(빈값 1건), 실패 0건[0m
+[2026-08-17T19:44:58.317+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:58][0m [33mWARNING[0m | TransformerService   | [90m[e819220d][0m [33m[KISTRANSFORMER] 변환 후 데이터 공백 감지 (빈값) - Job ID: kis_dow_jones_tires_daily [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-17T19:44:58.815+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:58][0m [32m INFO  [0m | BuilderService       | [90m[e819220d][0m [1;94m[Builder 요약 리포트] 총 72개 지표 병합 완료: 1 Rows x 585 Cols (Key: trade_date)[0m
+[2026-08-17T19:44:58.846+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:58][0m [32m INFO  [0m | S3ParquetLoader      | [90m[e819220d][0m S3ParquetLoader 초기화 (Bucket: data-pipeline-silver, Prefix: silver/market_data, Partitioning: ['year', 'month', 'day'])
+[2026-08-17T19:44:59.264+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:59][0m [32m INFO  [0m | S3ParquetLoader      | [90m[e819220d][0m S3ParquetLoader: S3에 Parquet 파일로 성공적으로 적재되었습니다. (Path: s3://data-pipeline-silver/silver/market_data)
+[2026-08-17T19:44:59.264+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:59][0m [32m INFO  [0m | LoaderService        | [90m[e819220d][0m [1;94m[Loader 요약 리포트] 총 1건 중 성공 1건, 실패 0건[0m
+[2026-08-17T19:44:59.265+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:59][0m [32m INFO  [0m | LoaderService        | [90m[e819220d][0m [물리적 S3 데이터 적재 완료 타겟 경로 목록]
+[2026-08-17T19:44:59.265+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:59][0m [32m INFO  [0m | LoaderService        | [90m[e819220d][0m   - Target URI: s3://data-pipeline-silver/silver/market_data (Partition Columns: ['year', 'month', 'day'])
+[2026-08-17T19:44:59.265+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:59][0m [32m INFO  [0m | SilverPipeline       | [90m[e819220d][0m [1;94m[Silver Pipeline 요약 리포트] 총 72건 중 [성공: 71건 / 스킵: 1건 / 실패: 0건][0m
+[2026-08-17T19:44:59.265+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:59][0m [33mWARNING[0m | SilverPipeline       | [90m[e819220d][0m [33m데이터 스킵 대상 Job ID: kis_dow_jones_tires_daily | 사유: 입력 데이터프레임이 완전히 비어 있습니다. (과거 백필 공백 또는 휴장일) [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-08-17T19:44:59.267+0000] {subprocess.py:93} INFO - [90m[2026-08-18 04:44:59][0m [32m INFO  [0m | SilverPipeline       | [90m[e819220d][0m [silver_daily_global] SilverPipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 2.3995초)
+[2026-08-17T19:44:59.490+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-08-17T19:44:59.516+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-08-17T19:44:59.516+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_global, task_id=run_silver_daily_global, run_id=scheduled__2022-06-18T04:00:00+00:00, execution_date=20220618T040000, start_date=20260817T194455, end_date=20260817T194459
+[2026-08-17T19:44:59.525+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-08-17T19:44:59.541+0000] {taskinstance.py:3900} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-08-17T19:44:59.542+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
