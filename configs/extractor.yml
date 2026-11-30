@@ -1,0 +1,1505 @@
+# ==============================================================================
+# 통합 데이터 수집 정책 (Unified Extraction Policy)
+#
+# 구조:
+#   [job_id]:
+#     provider: "KIS" | "FRED" | "ECOS"  <-- 핵심: 어떤 API를 쓸지 지정
+#     description: ...
+#     endpoint: ...
+#     params: ...
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# [Templates] 공통 설정 선언부
+# ------------------------------------------------------------------------------
+.templates:
+  # 1. KIS 국내 지수 공통 템플릿
+  kis_domestic_base: &kis_domestic_base
+    provider: "KIS"
+    domain: "domestic-stock"
+    path: "/uapi/domestic-stock/v1/quotations/inquire-daily-indexchartprice"
+    tr_id: "FHKUP03500100"
+    chunk_size: 100
+    base_date: "20000101"
+  kis_domestic_params: &kis_domestic_params
+    FID_COND_MRKT_DIV_CODE: "U"
+    FID_INPUT_DATE_1: "$START_DATE"
+    FID_INPUT_DATE_2: "$END_DATE"
+    FID_PERIOD_DIV_CODE: "D"
+
+  # 2. KIS 해외 지수 ETF 공통 템플릿
+  kis_overseas_base: &kis_overseas_base
+    provider: "KIS"
+    domain: "overseas-price"
+    path: "/uapi/overseas-price/v1/quotations/inquire-daily-chartprice"
+    tr_id: "FHKST03030100"
+    chunk_size: 100
+    base_date: "20000101"
+  kis_overseas_params: &kis_overseas_params
+    FID_COND_MRKT_DIV_CODE: "N"
+    FID_INPUT_DATE_1: "$START_DATE"
+    FID_INPUT_DATE_2: "$END_DATE"
+    FID_PERIOD_DIV_CODE: "D"
+
+  # 3. KIS 해외 환율 공통 템플릿
+  kis_fx_base: &kis_fx_base
+    provider: "KIS"
+    domain: "overseas-price"
+    path: "/uapi/overseas-price/v1/quotations/inquire-daily-chartprice"
+    tr_id: "FHKST03030100"
+    chunk_size: 100
+    base_date: "20000101"
+  kis_fx_params: &kis_fx_params
+    FID_COND_MRKT_DIV_CODE: "X"
+    FID_INPUT_DATE_1: "$START_DATE"
+    FID_INPUT_DATE_2: "$END_DATE"
+    FID_PERIOD_DIV_CODE: "D"
+  kis_fx_params: &kis_commodity_params
+    FID_COND_MRKT_DIV_CODE: "S"
+    FID_INPUT_DATE_1: "$START_DATE"
+    FID_INPUT_DATE_2: "$END_DATE"
+    FID_PERIOD_DIV_CODE: "D"
+
+  # 4. FRED 공통 베이스 템플릿
+  fred_base: &fred_base
+    provider: "FRED"
+    path: "/series/observations"
+    chunk_size: 3650
+    base_date: "20000101"
+  fred_params: &fred_params
+    frequency: "d"
+    observation_start: "$START_DATE_DASH"
+    observation_end: "$END_DATE_DASH"
+
+  # 5. ECOS 공통 베이스 템플릿
+  ecos_base: &ecos_base
+    provider: "ECOS"
+    path: "/StatisticSearch"
+    chunk_size: 10000
+    base_date: "20000101"
+
+  # 6. ECOS 일별(D) 파라미터 공통 템플릿
+  ecos_daily_params: &ecos_daily_params
+    cycle: "D"
+    start_date: "$START_DATE"
+    end_date: "$END_DATE"
+
+  # 7. ECOS 월별(M) 파라미터 공통 템플릿
+  ecos_monthly_params: &ecos_monthly_params
+    cycle: "M"
+    start_date: "$START_DATE"
+    end_date: "$END_DATE"
+
+  # 8. ECOS 분기별(Q) 파라미터 공통 템플릿
+  ecos_quarterly_params: &ecos_quarterly_params
+    cycle: "Q"
+    start_date: "$START_DATE"
+    end_date: "$END_DATE"
+
+  # 9. UPBIT 일별 캔들 공통 템플릿
+  upbit_daily_base: &upbit_daily_base
+    provider: "UPBIT"
+    path: "/v1/candles/days"
+    chunk_size: 200
+    base_date: "20170901"
+  upbit_daily_params: &upbit_daily_params
+    to: "$END_DATE_UPBIT"
+    count: 1
+
+policy:
+  # ----------------------------------------------------------------------------
+  # 한국투자증권 (KIS) : https://apiportal.koreainvestment.com/intro
+  # ----------------------------------------------------------------------------
+
+  # ========== [KOSPI 지수 일별 데이터 : 29개] ==========
+  kis_kospi_daily:
+    <<: *kis_domestic_base
+    description: "코스피 종합 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00001"
+
+  kis_kospi_large_cap_daily:
+    <<: *kis_domestic_base
+    description: "코스피 대형주 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00002"
+
+  kis_kospi_mid_cap_daily:
+    <<: *kis_domestic_base
+    description: "코스피 중형주 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00003"
+
+  kis_kospi_small_cap_daily:
+    <<: *kis_domestic_base
+    description: "코스피 소형주 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00004"
+
+  kis_kospi_food_beverage_daily:
+    <<: *kis_domestic_base
+    description: "코스피 음식료·담배 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00005"
+
+  kis_kospi_textile_apparel_daily:
+    <<: *kis_domestic_base
+    description: "코스피 섬유·의류 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00006"
+
+  kis_kospi_paper_wood_daily:
+    <<: *kis_domestic_base
+    description: "코스피 종이·목재 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00007"
+
+  kis_kospi_chemical_daily:
+    <<: *kis_domestic_base
+    description: "코스피 화학 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00008"
+
+  kis_kospi_pharmaceutical_daily:
+    <<: *kis_domestic_base
+    description: "코스피 제약 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00009"
+
+  kis_kospi_non_metallic_daily:
+    <<: *kis_domestic_base
+    description: "코스피 비금속 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00010"
+
+  kis_kospi_metal_daily:
+    <<: *kis_domestic_base
+    description: "코스피 금속 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00011"
+
+  kis_kospi_machinery_daily:
+    <<: *kis_domestic_base
+    description: "코스피 기계·장비 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00012"
+
+  kis_kospi_electric_electronics_daily:
+    <<: *kis_domestic_base
+    description: "코스피 전기·전자 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00013"
+
+  kis_kospi_medical_precision_daily:
+    <<: *kis_domestic_base
+    description: "코스피 의료·정밀기기 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00014"
+
+  kis_kospi_transport_equipment_daily:
+    <<: *kis_domestic_base
+    description: "코스피 운송장비·부품 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00015"
+
+  kis_kospi_distribution_daily:
+    <<: *kis_domestic_base
+    description: "코스피 유통 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00016"
+
+  kis_kospi_electricity_gas_daily:
+    <<: *kis_domestic_base
+    description: "코스피 전기·가스 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00017"
+
+  kis_kospi_construction_daily:
+    <<: *kis_domestic_base
+    description: "코스피 건설 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00018"
+
+  kis_kospi_transport_storage_daily:
+    <<: *kis_domestic_base
+    description: "코스피 운송·창고 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00019"
+
+  kis_kospi_communication_daily:
+    <<: *kis_domestic_base
+    description: "코스피 통신 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00020"
+
+  kis_kospi_finance_daily:
+    <<: *kis_domestic_base
+    description: "코스피 금융 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00021"
+
+  kis_kospi_securities_daily:
+    <<: *kis_domestic_base
+    description: "코스피 증권 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00024"
+
+  kis_kospi_insurance_daily:
+    <<: *kis_domestic_base
+    description: "코스피 보험 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00025"
+
+  kis_kospi_service_daily:
+    <<: *kis_domestic_base
+    description: "코스피 일반서비스 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00026"
+
+  kis_kospi_manufacturing_daily:
+    <<: *kis_domestic_base
+    description: "코스피 제조 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00027"
+
+  kis_kospi_real_estate_daily:
+    <<: *kis_domestic_base
+    description: "코스피 부동산 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00028"
+
+  kis_kospi_it_service_daily:
+    <<: *kis_domestic_base
+    description: "코스피 IT 서비스 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00029"
+
+  kis_kospi_entertainment_culture_daily:
+    <<: *kis_domestic_base
+    description: "코스피 오락·문화 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00030"
+
+  kis_vkospi_daily:
+    <<: *kis_domestic_base
+    description: "VKOSPI (코스피 200 변동성 지수) 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "00503"
+
+  # ========== [KOSDAQ 지수 일별 데이터 : 30개] ==========
+  kis_kosdaq_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 종합 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11001"
+
+  kis_kosdaq_large_cap_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 대형주 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11002"
+
+  kis_kosdaq_mid_cap_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 중형주 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11003"
+
+  kis_kosdaq_small_cap_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 소형주 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11004"
+
+  kis_kosdaq_general_service_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 일반서비스 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11006"
+
+  kis_kosdaq_manufacturing_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 제조 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11009"
+
+  kis_kosdaq_construction_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 건설 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11010"
+
+  kis_kosdaq_distribution_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 유통 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11011"
+
+  kis_kosdaq_transport_storage_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 운송·창고 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11013"
+
+  kis_kosdaq_finance_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 금융 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11014"
+
+  kis_kosdaq_entertainment_culture_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 오락·문화 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11015"
+
+  kis_kosdaq_food_beverage_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 음식료·담배 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11019"
+
+  kis_kosdaq_textile_apparel_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 섬유·의류 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11020"
+
+  kis_kosdaq_paper_wood_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 종이·목재 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11021"
+
+  kis_kosdaq_publishing_media_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 출판·매체복제 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11022"
+
+  kis_kosdaq_chemical_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 화학 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11023"
+
+  kis_kosdaq_pharmaceutical_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 제약 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11024"
+
+  kis_kosdaq_non_metallic_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 비금속 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11025"
+
+  kis_kosdaq_metal_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 금속 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11026"
+
+  kis_kosdaq_machinery_equipment_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 기계·장비 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11027"
+
+  kis_kosdaq_electric_electronics_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 전기·전자 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11028"
+
+  kis_kosdaq_medical_precision_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 의료·정밀기기 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11029"
+
+  kis_kosdaq_transport_equipment_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 운송장비·부품 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11030"
+
+  kis_kosdaq_other_manufacturing_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 기타제조 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11031"
+
+  kis_kosdaq_communication_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 통신 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11032"
+
+  kis_kosdaq_it_service_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 IT 서비스 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11033"
+
+  kis_kosdaq_blue_chip_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 우량기업 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11042"
+
+  kis_kosdaq_venture_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 벤처기업 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11043"
+
+  kis_kosdaq_mid_size_business_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 중견기업 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11044"
+
+  kis_kosdaq_tech_growth_daily:
+    <<: *kis_domestic_base
+    description: "코스닥 기술성장기업 지수 일봉"
+    params:
+      <<: *kis_domestic_params
+      FID_INPUT_ISCD: "11045"
+
+  # ========== [S&P500 지수 일별 데이터 : 1개] ==========
+  kis_snp500_daily:
+    <<: *kis_overseas_base
+    description: "S&P500 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "SPX"
+
+  # ========== [NASDAQ 지수 일별 데이터 : 13개] ==========
+  kis_nasdaq_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 (Nasdaq) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "NDAQ"
+
+  kis_nasdaq_bank_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 은행 (NASDAQ Bank) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "BANK"
+
+  kis_nasdaq_composite_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 종합 (NASDAQ Composite) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "COMP"
+
+  kis_nasdaq_industrial_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 공업지수 (NASDAQ INDUSTRIAL INDEX) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "INDS"
+
+  kis_nasdaq_insurance_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 보험 (NASDAQ OTC Index - Insurance) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "INSR"
+
+  kis_nasdaq_computer_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 컴퓨터 (NASDAQ Computer Index) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "IXCO"
+
+  kis_nasdaq_financial_100_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 금융100지수 (NASDAQ Financial 100 Index) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "IXF"
+
+  kis_nasdaq_healthcare_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 헬스케어 (NASDAQ HealthCare) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "IXHC"
+
+  kis_nasdaq_telecom_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 정보통신 (NASDAQ Information Telecom) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "IXTC"
+
+  kis_nasdaq_bio_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 생명공학 (NASDAQ Bio) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "NBI"
+
+  kis_nasdaq_100_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 100 (NASDAQ-100) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "NDX"
+
+  kis_nasdaq_other_financial_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 기타금융 (NASDAQ OTC Index - Other Financial) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "OFIN"
+
+  kis_nasdaq_transportation_daily:
+    <<: *kis_overseas_base
+    description: "나스닥 운송 (NASDAQ Transportation) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "TRAN"
+
+  # ========== [Dow Jones 일별 데이터 : 26개] ==========
+
+  kis_dow_jones_industrial_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 산업지수 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: ".DJI"
+
+  kis_dow_jones_internet_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 인터넷 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: ".DJINET"
+
+  kis_dow_jones_transportation_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 운송지수 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: ".DJT"
+
+  kis_dow_jones_utilities_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 유틸리티 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: ".DJU"
+
+  kis_dow_jones_commodity_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 UBS 상품지수 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJC"
+
+  kis_dow_jones_reit_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 부동산신탁 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJR"
+
+  kis_dow_jones_automobiles_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 자동차제조 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSAP"
+
+  kis_dow_jones_auto_parts_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 자동차부품 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSAT"
+
+  kis_dow_jones_advertising_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 광고미디어 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSAV"
+
+  kis_dow_jones_broadcasting_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 방송 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSBC"
+
+  kis_dow_jones_casinos_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 카지노 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSCA"
+
+  kis_dow_jones_chemicals_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 화학 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSCH"
+
+  kis_dow_jones_construction_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 건설 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSCN"
+
+  kis_dow_jones_distiller_brewer_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 주류 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSDB"
+
+  kis_dow_jones_elect_cmpts_equip_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 전자부품 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSEC"
+
+  kis_dow_jones_food_beverage_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 음식료 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSFB"
+
+  kis_dow_jones_fixed_line_comm_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 유선통신 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSFC"
+
+  kis_dow_jones_hvy_machinery_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 중장비 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSHR"
+
+  kis_dow_jones_lodging_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 호텔숙박 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSLG"
+
+  kis_dow_jones_marine_transport_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 해상운송 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSMT"
+
+  kis_dow_jones_non_ferrous_metals_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 비철금속 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSNF"
+
+  kis_dow_jones_publishing_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 출판 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSPB"
+
+  kis_dow_jones_steel_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 철강 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSST"
+
+  kis_dow_jones_trucking_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 육상운송 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSTK"
+
+  kis_dow_jones_tires_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 타이어 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSTR"
+
+  kis_dow_jones_wireless_comm_daily:
+    <<: *kis_overseas_base
+    description: "다우존스 무선통신 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "DJUSWC"
+
+  # ========== [글로벌 주요 국가 지수 일별 데이터 : 17개] ==========
+
+  # --- [아시아] ---
+  kis_asia_china_shanghai_daily:
+    <<: *kis_overseas_base
+    description: "중국 상해종합지수 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "SHANG"
+
+  kis_asia_china_chinext_daily:
+    <<: *kis_overseas_base
+    description: "중국 심천 ChiNext 지수 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "CZ#399102"
+
+  kis_asia_hk_hangseng_daily:
+    <<: *kis_overseas_base
+    description: "홍콩 항셍지수 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "HK#HS"
+
+  kis_asia_taiwan_taiex_daily:
+    <<: *kis_overseas_base
+    description: "대만 가권 지수 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "TW#WT"
+
+  kis_asia_japan_nikkei_daily:
+    <<: *kis_overseas_base
+    description: "일본 니케이 225 지수 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "JP#NI225"
+
+  # --- [2. 유럽] ---
+  kis_global_europe_stoxx50_daily:
+    <<: *kis_overseas_base
+    description: "유럽 유로 STOXX 50 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "SX5E"
+
+  kis_global_germany_dax_daily:
+    <<: *kis_overseas_base
+    description: "독일 DAX 30 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "GR#DAX"
+
+  kis_global_france_cac40_daily:
+    <<: *kis_overseas_base
+    description: "프랑스 CAC 40 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "FR#CAC"
+
+  kis_global_uk_ftse_daily:
+    <<: *kis_overseas_base
+    description: "영국 FTSE 100 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "GB#FTSE"
+
+  # --- [GDP Top 10] ---
+  kis_global_canada_tsx_daily:
+    <<: *kis_overseas_base
+    description: "캐나다 S&P/TSX 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "CAN#COM"
+
+  kis_global_brazil_bovespa_daily:
+    <<: *kis_overseas_base
+    description: "브라질 Bovespa 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "BR#BOVE"
+
+  kis_asia_india_sensex_daily:
+    <<: *kis_overseas_base
+    description: "인도 센섹스(BSE 30) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "IN#BOMBAY"
+
+  # --- [신흥국] ---
+  kis_asia_indonesia_idx_daily:
+    <<: *kis_overseas_base
+    description: "인도네시아 종합(IDX) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "ID#JK"
+
+  kis_asia_vietnam_vn_daily:
+    <<: *kis_overseas_base
+    description: "베트남 호치민(VNI) 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "VN#VNI"
+
+  kis_asia_malaysia_klci_daily:
+    <<: *kis_overseas_base
+    description: "말레이시아 KLCI 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "MY#KLSE"
+
+  kis_asia_philippines_psei_daily:
+    <<: *kis_overseas_base
+    description: "필리핀 PSEi 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "PH#MANILA"
+
+  kis_asia_thailand_set_daily:
+    <<: *kis_overseas_base
+    description: "태국 SET 일봉"
+    params:
+      <<: *kis_overseas_params
+      FID_INPUT_ISCD: "TH#BANG"
+
+  # ========== [환율 일별 데이터 : 14개] ==========
+
+  # --- [한국 및 기축/준기축 통화] ---
+  kis_fx_krw_usd_daily:
+    <<: *kis_fx_base
+    description: "원/달러 환율 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@KRW"
+
+  kis_fx_eur_usd_daily:
+    <<: *kis_fx_base
+    description: "유로/달러 환율 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@EUR"
+
+  kis_fx_gbp_usd_daily:
+    <<: *kis_fx_base
+    description: "파운드/달러 환율 (영국) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@GBP"
+
+  kis_fx_jpy_usd_daily:
+    <<: *kis_fx_base
+    description: "엔/달러 환율 (일본) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@JPY"
+
+  # --- [아시아 주요국 통화] ---
+  kis_fx_cny_usd_daily:
+    <<: *kis_fx_base
+    description: "위안/달러 환율 (중국) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@CNY"
+
+  kis_fx_twd_usd_daily:
+    <<: *kis_fx_base
+    description: "대만달러/달러 환율 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@TWD"
+
+  # --- [아메리카 통화] ---
+  kis_fx_cad_usd_daily:
+    <<: *kis_fx_base
+    description: "캐나다달러/달러 환율 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@CAD"
+
+  kis_fx_brl_usd_daily:
+    <<: *kis_fx_base
+    description: "헤알/달러 환율 (브라질) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@BRL"
+
+  # --- [신흥국 (ASEAN 및 인도) 통화] ---
+  kis_fx_inr_usd_daily:
+    <<: *kis_fx_base
+    description: "루피/달러 환율 (인도) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@IDR"
+
+  kis_fx_idr_usd_daily:
+    <<: *kis_fx_base
+    description: "루피아/달러 환율 (인도네시아) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@INR"
+
+  kis_fx_vnd_usd_daily:
+    <<: *kis_fx_base
+    description: "동/달러 환율 (베트남) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@VND"
+
+  kis_fx_myr_usd_daily:
+    <<: *kis_fx_base
+    description: "링깃/달러 환율 (말레이시아) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@MYR"
+
+  kis_fx_php_usd_daily:
+    <<: *kis_fx_base
+    description: "페소/달러 환율 (필리핀) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@PHP"
+
+  kis_fx_thb_usd_daily:
+    <<: *kis_fx_base
+    description: "바트/달러 환율 (태국) 일봉"
+    params:
+      <<: *kis_fx_params
+      FID_INPUT_ISCD: "FX@THB"
+
+  # ========== [원자재/에너지/농산물 근월물 일별 데이터 : 23개] ==========
+
+  # --- [귀금속] ---
+  kis_commodity_gold_daily:
+    <<: *kis_overseas_base
+    description: "금 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0101"
+
+  kis_commodity_silver_daily:
+    <<: *kis_overseas_base
+    description: "은 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0102"
+
+  kis_commodity_platinum_daily:
+    <<: *kis_overseas_base
+    description: "백금 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0103"
+
+  kis_commodity_palladium_daily:
+    <<: *kis_overseas_base
+    description: "팔라듐 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0104"
+
+  # --- [비철금속] ---
+  kis_commodity_copper_daily:
+    <<: *kis_overseas_base
+    description: "동(구리) LME 3개월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0202"
+
+  kis_commodity_aluminum_daily:
+    <<: *kis_overseas_base
+    description: "알루미늄 LME 3개월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0205"
+
+  kis_commodity_zinc_daily:
+    <<: *kis_overseas_base
+    description: "아연 LME 3개월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0207"
+
+  kis_commodity_nickel_daily:
+    <<: *kis_overseas_base
+    description: "니켈 LME 3개월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0209"
+
+  kis_commodity_tin_daily:
+    <<: *kis_overseas_base
+    description: "주석 LME 3개월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0211"
+
+  kis_commodity_lead_daily:
+    <<: *kis_overseas_base
+    description: "연(납) LME 3개월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0213"
+
+  # --- [농산물 (Agriculture)] ---
+  kis_commodity_corn_daily:
+    <<: *kis_overseas_base
+    description: "옥수수 시카고 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0301"
+
+  kis_commodity_wheat_daily:
+    <<: *kis_overseas_base
+    description: "소맥(밀) 시카고 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0302"
+
+  kis_commodity_soybean_daily:
+    <<: *kis_overseas_base
+    description: "대두 시카고 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0303"
+
+  kis_commodity_soybean_meal_daily:
+    <<: *kis_overseas_base
+    description: "대두박 시카고 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0304"
+
+  kis_commodity_soybean_oil_daily:
+    <<: *kis_overseas_base
+    description: "대두유 시카고 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0305"
+
+  kis_commodity_oats_daily:
+    <<: *kis_overseas_base
+    description: "귀리 시카고 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0306"
+
+  kis_commodity_coffee_daily:
+    <<: *kis_overseas_base
+    description: "커피 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0307"
+
+  kis_commodity_cocoa_daily:
+    <<: *kis_overseas_base
+    description: "코코아 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0308"
+
+  kis_commodity_sugar_daily:
+    <<: *kis_overseas_base
+    description: "설탕 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0309"
+
+  kis_commodity_cotton_daily:
+    <<: *kis_overseas_base
+    description: "원면(면화) 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0310"
+
+  # --- [에너지 (Energy)] ---
+  kis_commodity_wti_daily:
+    <<: *kis_overseas_base
+    description: "WTI 원유 뉴욕 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0402"
+
+  kis_commodity_dubai_daily:
+    <<: *kis_overseas_base
+    description: "두바이유 선물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0403"
+
+  kis_commodity_brent_daily:
+    <<: *kis_overseas_base
+    description: "Brent 원유 근월물 일봉"
+    params:
+      <<: *kis_commodity_params
+      FID_INPUT_ISCD: "M0405"
+
+  # ----------------------------------------------------------------------------
+  # FRED : https://fred.stlouisfed.org/categories
+  # ----------------------------------------------------------------------------
+
+  # ========== [미국 국채 금리 일별 데이터 : 4개] ==========
+  fred_us_treasury_2y_daily:
+    <<: *fred_base
+    description: "미국 국채 금리 2년물 (일별)"
+    params:
+      <<: *fred_params
+      series_id: "DGS2"
+
+  fred_us_treasury_5y_daily:
+    <<: *fred_base
+    description: "미국 국채 금리 5년물 (일별)"
+    params:
+      <<: *fred_params
+      series_id: "DGS5"
+
+  fred_us_treasury_10y_daily:
+    <<: *fred_base
+    description: "미국 국채 금리 10년물 (일별)"
+    params:
+      <<: *fred_params
+      series_id: "DGS10"
+
+  fred_us_treasury_30y_daily:
+    <<: *fred_base
+    description: "미국 국채 금리 30년물 (일별)"
+    params:
+      <<: *fred_params
+      series_id: "DGS30"
+
+  # ----------------------------------------------------------------------------
+  # ECOS (한국은행 경제통계시스템) : https://ecos.bok.or.kr/api/
+  # ----------------------------------------------------------------------------
+
+  # ========== [시장금리 일별 데이터 : 28개] ==========
+  ecos_bok_base_rate_daily:
+    <<: *ecos_base
+    description: "한국은행 기준금리"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "722Y001"
+      item_code1: "0101000"
+
+  ecos_call_1d_all_daily:
+    <<: *ecos_base
+    description: "콜금리(1일, 전체거래)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010101000"
+
+  ecos_call_1d_broker_daily:
+    <<: *ecos_base
+    description: "콜금리(1일, 중개회사거래)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010102000"
+
+  ecos_call_1d_bank_sec_daily:
+    <<: *ecos_base
+    description: "콜금리(1일, 은행증권금융차입)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010103000"
+
+  ecos_kofr_daily:
+    <<: *ecos_base
+    description: "KOFR(공시RFR)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010901000"
+
+  ecos_koribor_3m_daily:
+    <<: *ecos_base
+    description: "KORIBOR(3개월)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010150000"
+
+  ecos_koribor_6m_daily:
+    <<: *ecos_base
+    description: "KORIBOR(6개월)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010151000"
+
+  ecos_koribor_12m_daily:
+    <<: *ecos_base
+    description: "KORIBOR(12개월)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010152000"
+
+  ecos_cd_91d_daily:
+    <<: *ecos_base
+    description: "CD(91일)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010502000"
+
+  ecos_cp_91d_daily:
+    <<: *ecos_base
+    description: "CP(91일)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010503000"
+
+  ecos_nhb_1_5y_daily:
+    <<: *ecos_base
+    description: "국민주택채권1종(5년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010503500"
+
+  ecos_ktb_1y_daily:
+    <<: *ecos_base
+    description: "국고채(1년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010190000"
+
+  ecos_ktb_2y_daily:
+    <<: *ecos_base
+    description: "국고채(2년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010195000"
+
+  ecos_ktb_3y_daily:
+    <<: *ecos_base
+    description: "국고채(3년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010200000"
+
+  ecos_ktb_5y_daily:
+    <<: *ecos_base
+    description: "국고채(5년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010200001"
+
+  ecos_ktb_10y_daily:
+    <<: *ecos_base
+    description: "국고채(10년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010210000"
+
+  ecos_ktb_20y_daily:
+    <<: *ecos_base
+    description: "국고채(20년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010220000"
+
+  ecos_ktb_30y_daily:
+    <<: *ecos_base
+    description: "국고채(30년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010230000"
+
+  ecos_ktb_50y_daily:
+    <<: *ecos_base
+    description: "국고채(50년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010240000"
+
+  ecos_msb_91d_daily:
+    <<: *ecos_base
+    description: "통안증권(91일)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010400000"
+
+  ecos_msb_1y_daily:
+    <<: *ecos_base
+    description: "통안증권(1년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010400001"
+
+  ecos_msb_2y_daily:
+    <<: *ecos_base
+    description: "통안증권(2년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010400002"
+
+  ecos_kdb_1y_daily:
+    <<: *ecos_base
+    description: "산금채(1년)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010260000"
+
+  ecos_cb_3y_aa_minus_daily:
+    <<: *ecos_base
+    description: "회사채(3년, AA-)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010300000"
+
+  ecos_cb_3y_bbb_minus_daily:
+    <<: *ecos_base
+    description: "회사채(3년, BBB-)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010320000"
+
+  ecos_cb_3y_aa_minus_minpyung_daily:
+    <<: *ecos_base
+    description: "회사채(3년, AA-, 민평)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010310000"
+
+  ecos_mmf_7d_daily:
+    <<: *ecos_base
+    description: "MMF(7일)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010501000"
+
+  ecos_cma_daily:
+    <<: *ecos_base
+    description: "CMA(수시형)"
+    params:
+      <<: *ecos_daily_params
+      stat_code: "817Y002"
+      item_code1: "010504000"
+
+  # ========== [업비트 가상자산 일별 데이터 : 5개] ==========
+  upbit_krw_usdt_daily:
+    <<: *upbit_daily_base
+    description: "업비트 테더(USDT) 일봉 (크립토 달러 환율 및 김치 프리미엄 측정용)"
+    params:
+      <<: *upbit_daily_params
+      market: "KRW-USDT"
+
+  upbit_krw_btc_daily:
+    <<: *upbit_daily_base
+    description: "업비트 비트코인(BTC) 일봉 (글로벌 매크로 및 가상자산 베타 측정용)"
+    params:
+      <<: *upbit_daily_params
+      market: "KRW-BTC"
+
+  upbit_krw_eth_daily:
+    <<: *upbit_daily_base
+    description: "업비트 이더리움(ETH) 일봉 (글로벌 매크로 및 테크 인프라 베타 측정용)"
+    params:
+      <<: *upbit_daily_params
+      market: "KRW-ETH"
+
+  upbit_krw_sol_daily:
+    <<: *upbit_daily_base
+    description: "업비트 솔라나(SOL) 일봉 (글로벌 Risk-On 선호도 측정용)"
+    params:
+      <<: *upbit_daily_params
+      market: "KRW-SOL"
+
+  upbit_krw_xrp_daily:
+    <<: *upbit_daily_base
+    description: "업비트 리플(XRP) 일봉 (국내 리테일 투기성 및 유동성 과열 측정용)"
+    params:
+      <<: *upbit_daily_params
+      market: "KRW-XRP"

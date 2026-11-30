@@ -1,0 +1,74 @@
+# ==============================================================================
+# 메달리온 파이프라인 워크플로우 조립 정책 (Pipeline Workflows)
+#
+# 이관 출처: configs/pipeline.yml
+# 설계 원칙:
+#   - 190개 job_id를 bronze/silver에 중복 나열하지 않고, 메타데이터 카탈로그의
+#     schedule_group(asia/global) selector 및 upstream 상속으로 드리프트를 원천 차단함.
+#   - source_dataset / target_dataset은 configs/global.yaml의 global.storage.datasets를 참조함.
+#   - 파이썬 코드에 하드코딩되어 있던 운영 임계치(concurrency, min_success_rate,
+#     lookback_trading_days, max_search_days)를 선언적 설정으로 승격함.
+# ==============================================================================
+
+pipeline:
+  workflows:
+    # --------------------------------------------------------------------------
+    # [Bronze] 외부 API 원천 데이터 수집 → S3 Zstd 적재
+    # --------------------------------------------------------------------------
+    bronze_daily_asia:
+      description: "아시아 거시경제·주가지수·환율·가상자산 일일 수집 배치"
+      layer: "bronze"
+      target_dataset: "bronze"
+      selector:
+        schedule_group: "asia"
+        enabled_only: true
+      concurrency: 10
+      min_success_rate: 0.70
+
+    bronze_daily_global:
+      description: "글로벌 주요 지수·원자재·미국 국채 금리 일일 수집 배치"
+      layer: "bronze"
+      target_dataset: "bronze"
+      selector:
+        schedule_group: "global"
+        enabled_only: true
+      concurrency: 10
+      min_success_rate: 0.70
+
+    # --------------------------------------------------------------------------
+    # [Silver] Bronze 원천 정형화·와이드 테이블 합성 → S3 Parquet 적재
+    # --------------------------------------------------------------------------
+    silver_daily_asia:
+      description: "아시아 지수·환율·금리·가상자산 정제 및 와이드 테이블 합성"
+      layer: "silver"
+      upstream: "bronze_daily_asia"
+      source_dataset: "bronze"
+      target_dataset: "silver"
+
+    silver_daily_global:
+      description: "미국·유럽 주요 지수·원자재·미국 국채 금리 정제 및 와이드 테이블 합성"
+      layer: "silver"
+      upstream: "bronze_daily_global"
+      source_dataset: "bronze"
+      target_dataset: "silver"
+
+    # --------------------------------------------------------------------------
+    # [Gold] Silver 시계열 역산 조회·데이터 검증·기본 전처리 → S3 Parquet 적재
+    # --------------------------------------------------------------------------
+    gold_daily_asia:
+      description: "아시아 와이드 테이블 데이터 검증 및 기본 전처리 적재"
+      layer: "gold"
+      upstream: "silver_daily_asia"
+      source_dataset: "silver"
+      target_dataset: "gold"
+      lookback_trading_days: 20
+      max_search_days: 40
+
+    gold_daily_global:
+      description: "글로벌 와이드 테이블 데이터 검증 및 기본 전처리 적재"
+      layer: "gold"
+      upstream: "silver_daily_global"
+      source_dataset: "silver"
+      target_dataset: "gold"
+      lookback_trading_days: 20
+      max_search_days: 40

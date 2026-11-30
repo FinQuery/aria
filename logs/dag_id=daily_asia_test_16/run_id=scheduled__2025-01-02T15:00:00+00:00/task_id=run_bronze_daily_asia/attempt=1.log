@@ -1,0 +1,905 @@
+[2026-07-22T15:39:07.808+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-22T15:39:07.825+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_asia_test_16.run_bronze_daily_asia scheduled__2025-01-02T15:00:00+00:00 [queued]>
+[2026-07-22T15:39:07.833+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_asia_test_16.run_bronze_daily_asia scheduled__2025-01-02T15:00:00+00:00 [queued]>
+[2026-07-22T15:39:07.833+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-07-22T15:39:07.842+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_bronze_daily_asia> on 2025-01-02 15:00:00+00:00
+[2026-07-22T15:39:07.847+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=45478) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-07-22T15:39:07.848+0000] {standard_task_runner.py:72} INFO - Started process 45480 to run task
+[2026-07-22T15:39:07.847+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_asia_test_16', 'run_bronze_daily_asia', 'scheduled__2025-01-02T15:00:00+00:00', '--job-id', '262', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmp82xx8vpp']
+[2026-07-22T15:39:07.848+0000] {standard_task_runner.py:105} INFO - Job 262: Subtask run_bronze_daily_asia
+[2026-07-22T15:39:07.882+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_asia_test_16.run_bronze_daily_asia scheduled__2025-01-02T15:00:00+00:00 [running]> on host 1f84f6291ad5
+[2026-07-22T15:39:07.940+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_asia_test_16' AIRFLOW_CTX_TASK_ID='run_bronze_daily_asia' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T15:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-01-02T15:00:00+00:00'
+[2026-07-22T15:39:07.941+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-07-22T15:39:07.950+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-22T15:39:07.950+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-07-22T15:39:07.955+0000] {subprocess.py:86} INFO - Output:
+[2026-07-22T15:39:08.853+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:08][0m [32m INFO  [0m | BronzePipeline       | [90m[40bb66ae][0m [bronze_daily_asia] BronzePipeline 리소스 할당 프로세스를 시작합니다.
+[2026-07-22T15:39:08.853+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:08][0m [32m INFO  [0m | ExtractorService     | [90m[40bb66ae][0m ExtractorService 내부 HTTP 클라이언트를 초기화합니다.
+[2026-07-22T15:39:08.854+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:08][0m [32m INFO  [0m | BronzePipeline       | [90m[40bb66ae][0m [bronze_daily_asia] Bronze ETL 파이프라인을 시작합니다. (기준일: 20250103 (금))
+[2026-07-22T15:39:08.948+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.948+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.948+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:08.948+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:08.948+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : []
+[2026-07-22T15:39:08.949+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.949+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.949+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.949+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.949+0000] {subprocess.py:93} INFO - [DEBUG Config Check] Attempting Target: 's3_zstd'
+[2026-07-22T15:39:08.950+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Type: <class 'src.common.config.ConfigManager'>
+[2026-07-22T15:39:08.950+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Vars/Dict: {'file_name': 'loader', 'log_level': 'INFO', 'log_dir': 'logs', 'log_filename': 'app.log', 'yaml_data': {'s3-defaults': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}}, 's3_zstd': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-bronze', 'prefix': 'bronze/market_data'}, 's3_parquet_silver': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-silver', 'prefix': 'silver/market_data', 'partition_cols': ['year', 'month', 'day']}, 's3_parquet_gold': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-gold', 'prefix': 'gold/market_data', 'partition_cols': ['year', 'month', 'day']}, 'postgres': {'host': 'finance-dw-master.cluster-internal.toss.local', 'port': 5432, 'database': 'finance_data_warehouse', 'user': 'etl_pipeline_role', 'pool': {'min_size': 5, 'max_size': 20, 'timeout_sec': 30}, 'default_schema': 'silver_layer'}, 'global_loader': {'timeout_sec': 300, 'max_retries': 3, 'retry_backoff_factor': 2.0}}}
+[2026-07-22T15:39:08.950+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.950+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.950+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Obtained Successfully: region='ap-northeast-2' bucket_name='data-pipeline-bronze' prefix='bronze/market_data' partition_cols=None tuning={'multipart_threshold_mb': 10, 'max_concurrency': 10}
+[2026-07-22T15:39:08.950+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Type: <class 'src.common.config.AWSLoaderPolicy'>
+[2026-07-22T15:39:08.950+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.951+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.951+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.951+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.951+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:08.951+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:08.951+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : []
+[2026-07-22T15:39:08.952+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.952+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.952+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.952+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.952+0000] {subprocess.py:93} INFO - [DEBUG Config Check] Attempting Target: 's3_zstd'
+[2026-07-22T15:39:08.953+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Type: <class 'src.common.config.ConfigManager'>
+[2026-07-22T15:39:08.953+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Vars/Dict: {'file_name': 'loader', 'log_level': 'INFO', 'log_dir': 'logs', 'log_filename': 'app.log', 'yaml_data': {'s3-defaults': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}}, 's3_zstd': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-bronze', 'prefix': 'bronze/market_data'}, 's3_parquet_silver': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-silver', 'prefix': 'silver/market_data', 'partition_cols': ['year', 'month', 'day']}, 's3_parquet_gold': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-gold', 'prefix': 'gold/market_data', 'partition_cols': ['year', 'month', 'day']}, 'postgres': {'host': 'finance-dw-master.cluster-internal.toss.local', 'port': 5432, 'database': 'finance_data_warehouse', 'user': 'etl_pipeline_role', 'pool': {'min_size': 5, 'max_size': 20, 'timeout_sec': 30}, 'default_schema': 'silver_layer'}, 'global_loader': {'timeout_sec': 300, 'max_retries': 3, 'retry_backoff_factor': 2.0}}}
+[2026-07-22T15:39:08.953+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.953+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.953+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Obtained Successfully: region='ap-northeast-2' bucket_name='data-pipeline-bronze' prefix='bronze/market_data' partition_cols=None tuning={'multipart_threshold_mb': 10, 'max_concurrency': 10}
+[2026-07-22T15:39:08.953+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Type: <class 'src.common.config.AWSLoaderPolicy'>
+[2026-07-22T15:39:08.953+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : []
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - [DEBUG Config Check] Attempting Target: 's3_zstd'
+[2026-07-22T15:39:08.954+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Type: <class 'src.common.config.ConfigManager'>
+[2026-07-22T15:39:08.955+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Vars/Dict: {'file_name': 'loader', 'log_level': 'INFO', 'log_dir': 'logs', 'log_filename': 'app.log', 'yaml_data': {'s3-defaults': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}}, 's3_zstd': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-bronze', 'prefix': 'bronze/market_data'}, 's3_parquet_silver': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-silver', 'prefix': 'silver/market_data', 'partition_cols': ['year', 'month', 'day']}, 's3_parquet_gold': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-gold', 'prefix': 'gold/market_data', 'partition_cols': ['year', 'month', 'day']}, 'postgres': {'host': 'finance-dw-master.cluster-internal.toss.local', 'port': 5432, 'database': 'finance_data_warehouse', 'user': 'etl_pipeline_role', 'pool': {'min_size': 5, 'max_size': 20, 'timeout_sec': 30}, 'default_schema': 'silver_layer'}, 'global_loader': {'timeout_sec': 300, 'max_retries': 3, 'retry_backoff_factor': 2.0}}}
+[2026-07-22T15:39:08.955+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.955+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.955+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Obtained Successfully: region='ap-northeast-2' bucket_name='data-pipeline-bronze' prefix='bronze/market_data' partition_cols=None tuning={'multipart_threshold_mb': 10, 'max_concurrency': 10}
+[2026-07-22T15:39:08.955+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Type: <class 'src.common.config.AWSLoaderPolicy'>
+[2026-07-22T15:39:08.955+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.955+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : []
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - [DEBUG Config Check] Attempting Target: 's3_zstd'
+[2026-07-22T15:39:08.956+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Type: <class 'src.common.config.ConfigManager'>
+[2026-07-22T15:39:10.958+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Vars/Dict: {'file_name': 'loader', 'log_level': 'INFO', 'log_dir': 'logs', 'log_filename': 'app.log', 'yaml_data': {'s3-defaults': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}}, 's3_zstd': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-bronze', 'prefix': 'bronze/market_data'}, 's3_parquet_silver': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-silver', 'prefix': 'silver/market_data', 'partition_cols': ['year', 'month', 'day']}, 's3_parquet_gold': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-gold', 'prefix': 'gold/market_data', 'partition_cols': ['year', 'month', 'day']}, 'postgres': {'host': 'finance-dw-master.cluster-internal.toss.local', 'port': 5432, 'database': 'finance_data_warehouse', 'user': 'etl_pipeline_role', 'pool': {'min_size': 5, 'max_size': 20, 'timeout_sec': 30}, 'default_schema': 'silver_layer'}, 'global_loader': {'timeout_sec': 300, 'max_retries': 3, 'retry_backoff_factor': 2.0}}}
+[2026-07-22T15:39:10.959+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.959+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.959+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Obtained Successfully: region='ap-northeast-2' bucket_name='data-pipeline-bronze' prefix='bronze/market_data' partition_cols=None tuning={'multipart_threshold_mb': 10, 'max_concurrency': 10}
+[2026-07-22T15:39:10.959+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Type: <class 'src.common.config.AWSLoaderPolicy'>
+[2026-07-22T15:39:10.960+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.960+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.960+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.960+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.960+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.960+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.961+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : []
+[2026-07-22T15:39:10.961+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.961+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.961+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.961+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.962+0000] {subprocess.py:93} INFO - [DEBUG Config Check] Attempting Target: 's3_zstd'
+[2026-07-22T15:39:10.962+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Type: <class 'src.common.config.ConfigManager'>
+[2026-07-22T15:39:10.962+0000] {subprocess.py:93} INFO - [DEBUG Config Check] self._config Vars/Dict: {'file_name': 'loader', 'log_level': 'INFO', 'log_dir': 'logs', 'log_filename': 'app.log', 'yaml_data': {'s3-defaults': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}}, 's3_zstd': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-bronze', 'prefix': 'bronze/market_data'}, 's3_parquet_silver': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-silver', 'prefix': 'silver/market_data', 'partition_cols': ['year', 'month', 'day']}, 's3_parquet_gold': {'region': 'ap-northeast-2', 'tuning': {'multipart_threshold_mb': 10, 'max_concurrency': 10}, 'bucket_name': 'data-pipeline-gold', 'prefix': 'gold/market_data', 'partition_cols': ['year', 'month', 'day']}, 'postgres': {'host': 'finance-dw-master.cluster-internal.toss.local', 'port': 5432, 'database': 'finance_data_warehouse', 'user': 'etl_pipeline_role', 'pool': {'min_size': 5, 'max_size': 20, 'timeout_sec': 30}, 'default_schema': 'silver_layer'}, 'global_loader': {'timeout_sec': 300, 'max_retries': 3, 'retry_backoff_factor': 2.0}}}
+[2026-07-22T15:39:10.962+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.962+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.962+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Obtained Successfully: region='ap-northeast-2' bucket_name='data-pipeline-bronze' prefix='bronze/market_data' partition_cols=None tuning={'multipart_threshold_mb': 10, 'max_concurrency': 10}
+[2026-07-22T15:39:10.962+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Policy Type: <class 'src.common.config.AWSLoaderPolicy'>
+[2026-07-22T15:39:10.963+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.963+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.963+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.964+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.964+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.964+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.964+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.964+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.964+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.964+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.965+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.965+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.965+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.965+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.965+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.965+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.965+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.965+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.966+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.966+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.966+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.966+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.966+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.966+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.967+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.967+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.967+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.967+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.967+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.967+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.967+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.968+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.968+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.968+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.968+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.968+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.968+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.969+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.969+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.969+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.969+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.969+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.969+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.970+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.970+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.970+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.970+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.970+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.971+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.971+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.971+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.971+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.971+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.971+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.972+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.972+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.972+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.972+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.972+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.972+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.972+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.973+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.973+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.973+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.973+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.973+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.973+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.973+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.973+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.974+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.974+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.974+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.974+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.974+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.974+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.974+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.974+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.975+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.975+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.975+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.975+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.975+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.975+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.975+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.975+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.976+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.976+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.976+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.976+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.976+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.976+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.976+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.976+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.977+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:10.977+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:10.977+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:10.977+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:10.977+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:10.977+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.892+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.893+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.893+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.893+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.894+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.894+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.894+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.894+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.894+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.895+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.895+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.895+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.896+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.896+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.896+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.896+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.897+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.897+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.898+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.898+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.898+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.898+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.899+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.899+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.899+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.899+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.899+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.900+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.900+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.900+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.901+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.901+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.901+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.901+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.901+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.901+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.902+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.902+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.902+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.902+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.903+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.903+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.903+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.904+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.904+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.904+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.904+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.905+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.905+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.905+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.905+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.905+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.905+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.906+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.906+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.906+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.906+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.906+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.907+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.907+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.907+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.907+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.907+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.908+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.908+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.908+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.908+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.908+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.909+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.909+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.909+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.909+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.910+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.910+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.910+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.910+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.910+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.910+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.911+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.911+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.911+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.911+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.911+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.911+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.912+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.912+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.912+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.912+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.912+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.912+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.913+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.913+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.913+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.913+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.913+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.913+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.914+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.914+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.914+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.914+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.914+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.915+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.915+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.915+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.915+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.915+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.915+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.915+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.916+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.916+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.916+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.916+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.916+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.916+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.917+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.917+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.917+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.917+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.917+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.917+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.918+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.918+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.918+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.918+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.918+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.918+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.919+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.919+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.919+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.919+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.919+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.919+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.920+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.920+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.920+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.920+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.920+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.920+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.920+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.921+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.921+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.921+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.921+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.921+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:13.921+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:13.922+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:13.922+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:13.922+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:13.922+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.085+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.087+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.087+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.088+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.088+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.088+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.088+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.088+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.089+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.089+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.089+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.089+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.090+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.090+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.090+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.090+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.091+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.091+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.091+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.091+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.091+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.092+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.092+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.092+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.092+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.092+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.093+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.093+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.093+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.093+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.094+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.094+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.094+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.094+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.094+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.095+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.095+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.095+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.095+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.096+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.096+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.096+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.097+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.097+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.097+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.097+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.097+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.098+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.098+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.098+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.098+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.098+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.099+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.099+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.099+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.099+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.099+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.100+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.100+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.100+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.100+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.100+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.100+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.101+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.101+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.101+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.101+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.101+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.101+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.102+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.102+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.102+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.102+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.102+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.102+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.103+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.103+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.103+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.103+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.103+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.103+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.103+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.104+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.104+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.104+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.104+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.104+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.104+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.105+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.105+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.105+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.105+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.105+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.105+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.105+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.106+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.106+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.106+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.106+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.106+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.106+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.107+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.107+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.107+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.107+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.107+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.107+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.107+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.108+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.108+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.108+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.108+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.108+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.108+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.108+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.108+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.109+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.109+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.109+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.109+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.109+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.109+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.109+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.110+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.110+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.110+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.110+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.110+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.110+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.110+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.111+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.111+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.111+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.111+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.111+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.111+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.111+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.111+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.112+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.112+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.112+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.112+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:16.112+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:16.112+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:16.112+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.113+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.113+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:16.113+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:16.113+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.438+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.439+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.439+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.439+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.439+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.440+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.440+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.440+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.440+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.440+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.441+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.441+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.442+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.442+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.442+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.442+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.443+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.443+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.443+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.443+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.444+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.444+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.444+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.444+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.445+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.445+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.445+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.445+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.445+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.446+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.446+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.446+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.446+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.446+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.447+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.447+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.447+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.447+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.447+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.447+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.448+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.448+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.448+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.448+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.448+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.449+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.449+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.449+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.450+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.450+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.450+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.450+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.451+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.451+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.451+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.451+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.452+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.452+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.452+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.452+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.453+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.453+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.453+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.453+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.453+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.454+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.454+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.454+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.455+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.455+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.455+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.455+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.455+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.455+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.456+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.456+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.456+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.456+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.456+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.456+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.456+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.457+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.457+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.457+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.457+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.457+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.457+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.458+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.458+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.458+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.458+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.458+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.458+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.459+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.459+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.459+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.459+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.460+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.460+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.461+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.461+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.461+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.461+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.462+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.462+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.462+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.462+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.462+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.463+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.463+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.463+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.463+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.463+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.464+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.464+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.464+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.464+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.465+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.465+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.465+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.465+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.465+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.465+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.465+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.466+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.466+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.466+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.466+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.466+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.466+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.467+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.467+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.467+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.467+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.468+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.468+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.468+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.468+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.468+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.468+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.469+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.469+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.469+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.469+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.470+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:17.470+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:17.470+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:17.470+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:17.470+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:17.471+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.237+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.237+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.238+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.238+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.238+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.238+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.238+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.239+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.239+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.239+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.239+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.239+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.239+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.240+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.240+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.240+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.240+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.240+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.240+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.241+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.241+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.241+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.241+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.241+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.241+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.242+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.242+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.242+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.242+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.242+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.242+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.243+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.243+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.243+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.243+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.243+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.243+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.243+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.244+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.244+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.244+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.244+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.244+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.245+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.245+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.245+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.245+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.246+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.246+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.246+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.246+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.246+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.246+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.246+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.248+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.248+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.248+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.248+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.248+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.249+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.249+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.249+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.249+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.249+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.249+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.249+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.250+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.250+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.250+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.250+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.250+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.250+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.250+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.251+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.251+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.251+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.251+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.251+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.251+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.251+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.251+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.252+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.252+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.252+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.252+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.252+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.252+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.252+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.252+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.253+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.253+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.253+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.253+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.253+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.253+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.253+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.254+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.254+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.254+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.254+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.254+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.254+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.255+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.255+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.255+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.255+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.255+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.255+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.255+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.256+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.256+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.256+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.256+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.256+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.256+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.256+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.257+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.257+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.257+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.257+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.257+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.257+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.257+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.257+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.258+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.258+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.258+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.258+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.258+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.258+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.258+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.258+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.259+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.259+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.259+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.259+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.259+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.259+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.259+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.259+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.260+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.260+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.260+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.260+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.260+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.260+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.260+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.260+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.261+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.365+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.365+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.365+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.366+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.366+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.366+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.366+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.366+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.367+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.367+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.367+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.368+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.370+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.371+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.371+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.371+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.371+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.371+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.372+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.372+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.372+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.372+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.372+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.373+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.379+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.380+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.383+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.383+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.384+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.384+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.384+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.384+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.384+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.384+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.385+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.385+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.386+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.386+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.386+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.386+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.386+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.387+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.388+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.389+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.390+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Requested Target System Raw: 's3_zstd'
+[2026-07-22T15:39:18.391+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Target System Normalized  : 's3_zstd'
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - [DEBUG LoaderService] Cache Keys Currently Held : ['s3_zstd']
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - ====================================================================================================
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - 
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:18][0m [32m INFO  [0m | ExtractorService     | [90m[40bb66ae][0m [1;94m[Extractor 요약 리포트] 총 117건 중 성공 117건, 실패 0건[0m
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:18][0m [32m INFO  [0m | LoaderService        | [90m[40bb66ae][0m [1;94m[Loader 요약 리포트] 총 117건 중 성공 117건, 실패 0건[0m
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:18][0m [32m INFO  [0m | LoaderService        | [90m[40bb66ae][0m [물리적 S3 데이터 적재 완료 타겟 경로 목록]
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:18][0m [32m INFO  [0m | LoaderService        | [90m[40bb66ae][0m   - Target URI: s3://data-pipeline-bronze/bronze/market_data (Partition Columns: [])
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:18][0m [32m INFO  [0m | BronzePipeline       | [90m[40bb66ae][0m [1;94m[Bronze Pipeline 요약 리포트] 총 117건 중 117건 성공[0m
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:18][0m [32m INFO  [0m | ExtractorService     | [90m[40bb66ae][0m ExtractorService 내부 HTTP client 종료.
+[2026-07-22T15:39:18.392+0000] {subprocess.py:93} INFO - [90m[2026-07-23 00:39:18][0m [32m INFO  [0m | BronzePipeline       | [90m[40bb66ae][0m [bronze_daily_asia] BronzePipeline 리소스 해제가 완료되었습니다. (총 실행 소요 시간: 9.5153초)
+[2026-07-22T15:39:18.538+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-07-22T15:39:18.562+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-07-22T15:39:18.562+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_asia_test_16, task_id=run_bronze_daily_asia, run_id=scheduled__2025-01-02T15:00:00+00:00, execution_date=20250102T150000, start_date=20260722T153907, end_date=20260722T153918
+[2026-07-22T15:39:18.594+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-22T15:39:18.613+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-22T15:39:18.614+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

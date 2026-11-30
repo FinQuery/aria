@@ -1,0 +1,54 @@
+[2026-11-11T13:01:17.987+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-11T13:01:18.002+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_asia.run_bronze_daily_asia scheduled__2026-11-06T15:00:00+00:00 [queued]>
+[2026-11-11T13:01:18.007+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_asia.run_bronze_daily_asia scheduled__2026-11-06T15:00:00+00:00 [queued]>
+[2026-11-11T13:01:18.008+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 4
+[2026-11-11T13:01:18.016+0000] {taskinstance.py:2888} INFO - Executing <Task(BashOperator): run_bronze_daily_asia> on 2026-11-06 15:00:00+00:00
+[2026-11-11T13:01:18.020+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_asia', 'run_bronze_daily_asia', 'scheduled__2026-11-06T15:00:00+00:00', '--job-id', '48585', '--raw', '--subdir', 'DAGS_FOLDER/data_pipeline_dag.py', '--cfg-path', '/tmp/tmpv42lm9cc']
+[2026-11-11T13:01:18.022+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=180) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-11-11T13:01:18.025+0000] {standard_task_runner.py:105} INFO - Job 48585: Subtask run_bronze_daily_asia
+[2026-11-11T13:01:18.026+0000] {standard_task_runner.py:72} INFO - Started process 186 to run task
+[2026-11-11T13:01:18.058+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_asia.run_bronze_daily_asia scheduled__2026-11-06T15:00:00+00:00 [running]> on host 7cc7e079a7ad
+[2026-11-11T13:01:18.127+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='AssetMind_DE' AIRFLOW_CTX_DAG_ID='daily_asia' AIRFLOW_CTX_TASK_ID='run_bronze_daily_asia' AIRFLOW_CTX_EXECUTION_DATE='2026-11-06T15:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-06T15:00:00+00:00'
+[2026-11-11T13:01:18.128+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-11-11T13:01:18.141+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-11-11T13:01:18.142+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/*** && export PYTHONPATH=/opt/*** && python -m src.main']
+[2026-11-11T13:01:18.146+0000] {subprocess.py:86} INFO - Output:
+[2026-11-11T13:01:19.230+0000] {subprocess.py:93} INFO - [90m[2026-11-11 22:01:19][0m [32m INFO  [0m | BronzePipeline       | [90m[552298d5][0m [bronze_daily_asia] BronzePipeline 리소스 할당 프로세스를 시작합니다.
+[2026-11-11T13:01:19.231+0000] {subprocess.py:93} INFO - [90m[2026-11-11 22:01:19][0m [32m INFO  [0m | ExtractorService     | [90m[552298d5][0m ExtractorService 내부 HTTP 클라이언트를 초기화합니다.
+[2026-11-11T13:01:19.231+0000] {subprocess.py:93} INFO - [90m[2026-11-11 22:01:19][0m [32m INFO  [0m | BronzePipeline       | [90m[552298d5][0m [bronze_daily_asia] Bronze ETL 파이프라인을 시작합니다. (기준일: 20261107 (토))
+[2026-11-11T13:01:22.352+0000] {subprocess.py:93} INFO - [90m[2026-11-11 22:01:22][0m [33mWARNING[0m | HttpClient           | [90m[552298d5][0m [33m[AsyncHttpAdapter.get] RETRY (1/3) | Error: [NetworkConnectionError] HTTP 500 에러 (GET https://openap... [90m(상세 내용은 JSON 파일 참조)[0m[0m
+[2026-11-11T13:01:22.446+0000] {local_task_job_runner.py:127} ERROR - Received SIGTERM. Terminating subprocesses
+[2026-11-11T13:01:22.449+0000] {process_utils.py:132} INFO - Sending 15 to group 186. PIDs of all processes in the group: [195, 186]
+[2026-11-11T13:01:22.451+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 186
+[2026-11-11T13:01:22.452+0000] {taskinstance.py:3092} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-11-11T13:01:22.452+0000] {subprocess.py:104} INFO - Sending SIGTERM signal to process group
+[2026-11-11T13:01:22.467+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 240, in execute
+    result = self.subprocess_hook.run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/hooks/subprocess.py", line 91, in run_command
+    for raw_line in iter(self.sub_process.stdout.readline, b""):
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3094, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2026-11-11T13:01:22.478+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=daily_asia, task_id=run_bronze_daily_asia, run_id=scheduled__2026-11-06T15:00:00+00:00, execution_date=20261106T150000, start_date=20261111T130118, end_date=20261111T130122
+[2026-11-11T13:01:22.498+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-11-11T13:01:22.517+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=195, status='terminated', started='13:01:17') (195) terminated with exit code None
+[2026-11-11T13:01:22.518+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=186, status='terminated', exitcode=2) (186) terminated with exit code 2
+[2026-11-11T13:01:22.518+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 143
+[2026-11-11T13:01:22.542+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-11T13:01:22.946+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
