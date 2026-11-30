@@ -11,7 +11,13 @@ class BaseConfig(BaseModel):
 
     Attributes:
         model_config (ConfigDict): 런타임 변조 방지(frozen=True),
-            미정의 키 즉시 차단(extra="forbid"), 문자열 앞뒤 공백 정리(str_strip_whitespace=True) 정책.
+            미정의 키 즉시 차단(extra="forbid"), 문자열 앞뒤 공백 정리(str_strip_whitespace=True),
+            비유한 부동소수점(NaN/Inf) 차단(allow_inf_nan=False) 정책.
     """
 
-    model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(
+        frozen=True,
+        extra="forbid",
+        str_strip_whitespace=True,
+        allow_inf_nan=False,
+    )
