@@ -1,6 +1,5 @@
-"""무상태 계층형 YAML 설정 로더(src.config.config) 단위 테스트."""
+"""src.config.config 모듈(load_config)의 완전 격리 단위 테스트."""
 
-import copy
 from pathlib import Path
 from typing import Any
 
@@ -8,431 +7,671 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-import src.config.config as config_module
-from src.common.exceptions import ConfigurationError
 from src.config import ConfigManager, load_config
-
+from src.exceptions import ConfigErrorCode, ConfigurationError
 
 # ==============================================================================
-# Fixtures & Helpers
+# Fixtures & Minimal Synthetic YAML Helpers
 # ==============================================================================
-def _write_yaml(file_path: Path, content: str) -> Path:
-    """테스트용 UTF-8 YAML 파일을 생성한다."""
-    file_path.parent.mkdir(parents=True, exist_ok=True)
-    file_path.write_text(content, encoding="utf-8")
-    return file_path
+# 기본값("app.log")과 다른 filename("custom.log")을 사용해 깊은 병합 시 형제 키 보존을 검증
+MINIMAL_GLOBAL_YAML: str = """\
+global:
+  logging:
+    level: "INFO"
+    filename: "custom.log"
+  seed: 42
+  storage:
+    backends:
+      s3:
+        type: "s3"
+        region: "ap-northeast-2"
+    datasets:
+      bronze:
+        backend: "s3"
+        bucket_name: "dev-bronze"
+        prefix: "bronze"
+        format: "json"
+        compression: "zstd"
+      silver:
+        backend: "s3"
+        bucket_name: "dev-silver"
+        prefix: "silver"
+        format: "parquet"
+        compression: "snappy"
+      gold:
+        backend: "s3"
+        bucket_name: "dev-gold"
+        prefix: "gold"
+        format: "parquet"
+        compression: "snappy"
+"""
+
+MINIMAL_DEV_YAML: str = """\
+global:
+  logging:
+    level: "DEBUG"
+"""
+
+MINIMAL_PROD_YAML: str = """\
+global:
+  logging:
+    level: "WARNING"
+"""
+
+MINIMAL_FEATURE_YAML: str = """\
+feature:
+  target:
+    enabled: true
+    source_price: "kospi_close"
+    target_name: "target_20d"
+    forecast_horizon_days: 20
+    regime_window_days: 60
+    clamp_sigma: 3.0
+  features:
+    - task_name: "CalendarSeasonality"
+      enabled: true
+      params:
+        enable_cyclical_month_encoding: true
+        period_end_threshold_days: 3
+"""
+
+
+def _write_yaml(path: Path, content: str) -> Path:
+    """테스트용 YAML 파일을 부모 디렉토리와 함께 생성한다."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    return path
 
 
 @pytest.fixture(autouse=True)
-def clean_config_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """테스트 간 환경변수 오염 방지를 위해 APP_ENV 및 APP_CONFIG_DIR을 초기화한다."""
+def _isolate_loader_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    """호스트 환경변수 APP_ENV / APP_CONFIG_DIR이 단위 테스트에 누출되지 않도록 격리한다."""
     monkeypatch.delenv("APP_ENV", raising=False)
     monkeypatch.delenv("APP_CONFIG_DIR", raising=False)
 
 
 @pytest.fixture
-def sample_config_dir(tmp_path: Path) -> Path:
-    """전역·단일 도메인·폴더 승격 도메인·환경별 설정을 포함한 임시 설정 디렉토리를 구성한다."""
-    # 1. 전역 설정(global.yaml) 작성
-    _write_yaml(
-        tmp_path / "global.yaml",
-        """
-global:
-  paths:
-    data_root: data/raw
-  logging:
-    level: INFO
-    filename: base.log
-  seed: 42
-  storage:
-    s3_primary:
-      type: s3
-      region: ap-northeast-2
-      bucket_name: aria-data
-""",
-    )
-
-    # 2. 폴더 승격 도메인(pipeline/**/*.yaml) 및 무시 대상 .yml 작성
-    _write_yaml(
-        tmp_path / "pipeline" / "extractors" / "kis.yaml",
-        """
-pipeline:
-  extractors:
-    kis:
-      timeout: 30
-      symbols:
-        - "005930"
-        - "000660"
-  mode:
-    nested: true
-""",
-    )
-    _write_yaml(
-        tmp_path / "pipeline" / "loaders" / "s3.yaml",
-        """
-pipeline:
-  loaders:
-    s3:
-      compression: zstd
-      batch_size: 100
-""",
-    )
-    _write_yaml(
-        tmp_path / "pipeline" / "ignored_legacy.yml",
-        "pipeline:\n  should_not_exist: true\n",
-    )
-
-    # 3. 단일 파일 도메인(feature.yaml) 작성
-    _write_yaml(
-        tmp_path / "feature.yaml",
-        """
-feature:
-  rolling_windows:
-    - 5
-    - 20
-  normalize: true
-""",
-    )
-
-    # 4. 환경별 설정(env/dev.yaml, env/prod.yaml) 작성
-    _write_yaml(
-        tmp_path / "env" / "dev.yaml",
-        """
-global:
-  logging:
-    level: DEBUG
-  seed: 100
-pipeline:
-  loaders:
-    s3:
-      batch_size: 10
-feature:
-  normalize: false
-""",
-    )
-    _write_yaml(
-        tmp_path / "env" / "prod.yaml",
-        """
-global:
-  logging:
-    level: WARNING
-pipeline:
-  loaders:
-    s3:
-      batch_size: 1000
-""",
-    )
-
-    return tmp_path
+def isolated_config_dir(tmp_path: Path) -> Path:
+    """최소 global.yaml과 dev/prod 환경 오버라이드만 포함한 격리 설정 디렉토리."""
+    config_root = tmp_path / "configs"
+    _write_yaml(config_root / "global.yaml", MINIMAL_GLOBAL_YAML)
+    _write_yaml(config_root / "env" / "dev.yaml", MINIMAL_DEV_YAML)
+    _write_yaml(config_root / "env" / "prod.yaml", MINIMAL_PROD_YAML)
+    return config_root
 
 
 # ==============================================================================
-# Normal Cases
+# 1. config_dir · env 우선순위 및 경로 안전성 검증
 # ==============================================================================
-def test_load_config_merge_priority_and_override_type_replacement(
-    sample_config_dir: Path,
-) -> None:
-    """global·단일/폴더 도메인·env·overrides 병합 우선순위와 dict/스칼라 교체를 검증한다."""
-    # Arrange: 점 표기법·중첩 딕셔너리 혼재 및 dict <-> 비-dict 교체 포함 오버라이드 준비
-    overrides: dict[str, Any] = {
-        "global.logging.level": "ERROR",
-        "global": {
-            "logging": {"filename": "override.log"},
-            "seed": 777,
-        },
-        "pipeline.extractors.kis.symbols": ["035420"],
-        "pipeline": {
-            "loaders.s3.batch_size": 50,
-            "mode": "fast_scalar",
-        },
-    }
-
-    # Act: 전체 도메인 설정 로드
-    cfg = load_config(env="dev", overrides=overrides, config_dir=sample_config_dir)
-
-    # Assert: 우선순위(overrides > env > base), .yml 무시, dict->스칼라 교체, 미구축 도메인 None 확인
-    assert isinstance(cfg, ConfigManager)
-    assert cfg.env == "dev"
-    assert cfg.global_config.logging.level == "ERROR"
-    assert cfg.global_config.logging.filename == "override.log"
-    assert cfg.global_config.seed == 777
-    assert cfg.global_config.paths.data_root == Path("data/raw")
-    assert cfg.pipeline == {
-        "extractors": {"kis": {"timeout": 30, "symbols": ["035420"]}},
-        "loaders": {"s3": {"compression": "zstd", "batch_size": 50}},
-        "mode": "fast_scalar",
-    }
-    assert cfg.feature == {"rolling_windows": [5, 20], "normalize": False}
-    assert cfg.dataset is None
-    assert cfg.model is None
-
-
-def test_load_config_env_and_config_dir_resolution_priority(
-    sample_config_dir: Path,
+def test_config_dir_env_precedence_and_deep_merge_preserves_siblings(
+    isolated_config_dir: Path,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """env와 config_dir 우선순위(명시 인자 > OS 환경변수 > 기본 탐색) 및 str 경로 수용을 검증한다."""
-    # Arrange: OS 환경변수 기반 설정과 pyproject.toml 자동 탐색용 임시 프로젝트 루트 준비
+    # 준비 (Arrange)
+    alt_dir = tmp_path / "alt_configs"
+    _write_yaml(alt_dir / "global.yaml", MINIMAL_GLOBAL_YAML.replace("seed: 42", "seed: 7"))
+    _write_yaml(alt_dir / "env" / "dev.yaml", MINIMAL_DEV_YAML)
+    _write_yaml(alt_dir / "env" / "prod.yaml", MINIMAL_PROD_YAML)
+    monkeypatch.setenv("APP_CONFIG_DIR", str(alt_dir))
     monkeypatch.setenv("APP_ENV", "  prod  ")
-    monkeypatch.setenv("APP_CONFIG_DIR", f"  {sample_config_dir}  ")
 
-    project_root = tmp_path / "fake_project"
-    (project_root / "src" / "config").mkdir(parents=True)
-    (project_root / "pyproject.toml").write_text("[project]\nname = 'test'\n", encoding="utf-8")
-    _write_yaml(project_root / "configs" / "global.yaml", "global:\n  seed: 99\n")
-    _write_yaml(project_root / "configs" / "env" / "dev.yaml", "{}\n")
-    fake_module_file = project_root / "src" / "config" / "config.py"
-    fake_module_file.touch()
+    # 실행 (Act)
+    from_env = load_config()
+    from_explicit = load_config(env=" dev ", config_dir=str(isolated_config_dir))
 
-    # Act: 1) 환경변수 우선 로드, 2) 명시 인자(str 경로) 우선 로드, 3) pyproject.toml 자동 탐색 로드
-    cfg_from_env = load_config()
-    cfg_from_args = load_config(env=" dev ", config_dir=str(sample_config_dir))
-
-    monkeypatch.delenv("APP_CONFIG_DIR", raising=False)
-    monkeypatch.delenv("APP_ENV", raising=False)
-    monkeypatch.setattr(config_module, "__file__", str(fake_module_file))
-    cfg_auto = load_config(domains=[])
-
-    # Assert: 각 우선순위 규칙 및 기본 환경("dev") 폴백 확인
-    assert cfg_from_env.env == "prod"
-    assert cfg_from_env.global_config.logging.level == "WARNING"
-    assert cfg_from_args.env == "dev"
-    assert cfg_from_args.global_config.logging.level == "DEBUG"
-    assert cfg_auto.env == "dev"
-    assert cfg_auto.global_config.seed == 99
+    # 검증 (Assert) — 명시 인자 > OS 환경변수 및 비오버라이드 형제 키(filename) 보존
+    assert from_env.env == "prod"
+    assert from_env.global_config.seed == 7
+    assert from_env.global_config.logging.level == "WARNING"
+    assert from_env.global_config.logging.filename == "custom.log"
+    assert from_explicit.env == "dev"
+    assert from_explicit.global_config.seed == 42
+    assert from_explicit.global_config.logging.level == "DEBUG"
+    assert from_explicit.global_config.logging.filename == "custom.log"
 
 
-def test_load_config_domain_selection_dedup_and_stateless_reload(
-    sample_config_dir: Path,
-) -> None:
-    """선택 도메인 로드(미선택 env 섹션 제외), 중복 도메인 제거, 무상태(비캐시) 재로드를 검증한다."""
-    # Arrange / Act: 중복 도메인으로 1차 로드 후 env 파일 수정하여 2차 로드
-    cfg1 = load_config(env="dev", domains=["pipeline", "pipeline"], config_dir=sample_config_dir)
-    _write_yaml(sample_config_dir / "env" / "dev.yaml", "global:\n  seed: 2026\n")
-    cfg2 = load_config(env="dev", domains=["pipeline"], config_dir=sample_config_dir)
-
-    # Assert: 미선택 도메인(feature) 제외 및 캐시 없는 최신 값 반영 확인
-    assert cfg1.pipeline is not None
-    assert cfg1.feature is None
-    assert cfg1 is not cfg2
-    assert cfg2.global_config.seed == 2026
-
-
-# ==============================================================================
-# Boundary & Immutability Cases
-# ==============================================================================
-def test_load_config_boundary_global_only_empty_files_and_input_isolation(
-    tmp_path: Path,
+def test_blank_app_env_and_app_config_dir_fall_back_to_defaults(
+    isolated_config_dir: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """domains=[], 빈/주석 YAML, .yml 전용 폴더, 공백 APP_ENV 폴백, overrides 원본 비변경을 검증한다."""
-    # Arrange: 최소 전역 설정 + 빈 파일 + .yml 전용 폴더 + 공백 APP_ENV 준비
-    _write_yaml(tmp_path / "global.yaml", "global: {}\n")
-    _write_yaml(tmp_path / "env" / "dev.yaml", "# comment only\n")
-    _write_yaml(tmp_path / "feature.yaml", "")
-    _write_yaml(tmp_path / "pipeline" / "legacy.yml", "pipeline:\n  ignored: 1\n")
+    # 준비 (Arrange)
     monkeypatch.setenv("APP_ENV", "   ")
+    monkeypatch.setenv("APP_CONFIG_DIR", "   ")
+    monkeypatch.setattr("src.config.config.find_project_root", lambda: isolated_config_dir.parent)
 
-    original_overrides: dict[str, Any] = {
-        "global": {"storage": {"lake": {"type": "s3", "region": "ap-northeast-2", "bucket_name": "b", "partition_cols": ["dt"]}}}
-    }
-    snapshot = copy.deepcopy(original_overrides)
+    # 실행 (Act)
+    cfg = load_config()
 
-    # Act: global 단독 로드(빈 overrides) 및 전체 도메인 로드(중첩 리스트 포함 overrides)
-    cfg_global_only = load_config(domains=[], overrides={}, config_dir=tmp_path)
-    cfg_with_override = load_config(overrides=original_overrides, config_dir=tmp_path)
-
-    # Assert: 폴백·빈 파일·.yml 무시·입력 원본 비변경 및 사후 변조 격리 확인
-    assert original_overrides == snapshot
-    original_overrides["global"]["storage"]["lake"]["partition_cols"].append("MUTATED")
-    assert cfg_global_only.env == "dev"
-    assert cfg_global_only.global_config.seed == 42
-    assert (cfg_global_only.pipeline, cfg_global_only.feature) == (None, None)
-    assert (cfg_with_override.pipeline, cfg_with_override.feature) == (None, None)
-    assert cfg_with_override.global_config.storage["lake"].partition_cols == ["dt"]
+    # 검증 (Assert)
+    assert cfg.env == "dev"
+    assert cfg.global_config.logging.level == "DEBUG"
 
 
-# ==============================================================================
-# Exception Cases
-# ==============================================================================
-def test_load_config_config_dir_errors(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """config_dir 미존재·파일 경로·공백 문자열·비정상 타입·pyproject.toml 미탐색 시 ConfigurationError를 검증한다."""
-    # Arrange: 디렉토리가 아닌 파일 및 pyproject.toml 없는 격리 경로 준비
-    plain_file = tmp_path / "not_a_dir.txt"
-    plain_file.write_text("hello", encoding="utf-8")
-    orphan_file = tmp_path / "orphan" / "config.py"
-    orphan_file.parent.mkdir()
-    orphan_file.touch()
+@pytest.mark.parametrize("bad_dir", ["   ", 123])
+def test_invalid_config_dir_input_raises_invalid_config_dir(bad_dir: Any) -> None:
+    # 준비 (Arrange) — parametrize 비정상 config_dir 입력 사용
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(config_dir=bad_dir)
 
-    # Act / Assert: 각 경로 해석 실패 분기가 ConfigurationError를 발생시키는지 확인
-    with pytest.raises(ConfigurationError):
-        load_config(config_dir=tmp_path / "missing")
-    with pytest.raises(ConfigurationError):
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.INVALID_CONFIG_DIR
+
+
+def test_missing_or_non_directory_config_dir_raises_invalid_config_dir(tmp_path: Path) -> None:
+    # 준비 (Arrange)
+    missing_dir = tmp_path / "missing_dir"
+    plain_file = tmp_path / "plain.txt"
+    plain_file.write_text("x", encoding="utf-8")
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_missing:
+        load_config(config_dir=missing_dir)
+    with pytest.raises(ConfigurationError) as exc_file:
         load_config(config_dir=plain_file)
-    with pytest.raises(ConfigurationError):
-        load_config(config_dir="   ")
-    with pytest.raises(ConfigurationError):
-        load_config(config_dir=123)  # type: ignore[arg-type]
 
-    monkeypatch.setattr(config_module, "__file__", str(orphan_file))
-    with pytest.raises(ConfigurationError):
+    # 검증 (Assert)
+    assert exc_missing.value.error_code == ConfigErrorCode.INVALID_CONFIG_DIR
+    assert exc_file.value.error_code == ConfigErrorCode.INVALID_CONFIG_DIR
+
+
+def test_missing_project_root_raises_project_root_not_found(monkeypatch: pytest.MonkeyPatch) -> None:
+    # 준비 (Arrange)
+    monkeypatch.setattr("src.config.config.find_project_root", lambda: None)
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
         load_config()
 
-
-def test_load_config_env_and_domain_argument_errors(sample_config_dir: Path) -> None:
-    """공백 env, str 타입 domains, 미허용 도메인, 단일 파일+폴더 동시 존재 시 ConfigurationError를 검증한다."""
-    # Arrange: pipeline.yaml을 추가해 기존 pipeline/ 폴더와 공존 충돌 유발
-    _write_yaml(sample_config_dir / "pipeline.yaml", "pipeline:\n  dup: true\n")
-
-    # Act / Assert: 각 인자·구조 오류 분기 검증
-    with pytest.raises(ConfigurationError):
-        load_config(env="   ", config_dir=sample_config_dir)
-    with pytest.raises(ConfigurationError):
-        load_config(domains="pipeline", config_dir=sample_config_dir)
-    with pytest.raises(ConfigurationError):
-        load_config(domains=["unknown_domain"], config_dir=sample_config_dir)
-    with pytest.raises(ConfigurationError):
-        load_config(domains=["pipeline"], config_dir=sample_config_dir)
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.PROJECT_ROOT_NOT_FOUND
 
 
-def test_load_config_yaml_io_encoding_parse_and_namespace_errors(
-    sample_config_dir: Path,
+@pytest.mark.parametrize("bad_env", ["   ", 123, "../global", "sub\\dev", "dev\x00", ".."])
+def test_invalid_or_traversal_env_raises_invalid_env(
+    isolated_config_dir: Path,
+    bad_env: Any,
+) -> None:
+    # 준비 (Arrange) — parametrize 비정상·경로 탐색 env 입력 사용
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(env=bad_env, config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.INVALID_ENV
+
+
+def test_traversal_via_app_env_is_blocked(
+    isolated_config_dir: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # 준비 (Arrange)
+    monkeypatch.setenv("APP_ENV", "../global")
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.INVALID_ENV
+
+
+# ==============================================================================
+# 2. 도메인 선택 · 승격 폴더 · 심볼릭 링크 · 비표준 .yml 처리
+# ==============================================================================
+def test_domains_selection_auto_discover_empty_and_deduplication(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "feature.yaml", MINIMAL_FEATURE_YAML)
+    (isolated_config_dir / "dataset").mkdir()
+
+    # 실행 (Act)
+    auto_cfg = load_config(config_dir=isolated_config_dir)
+    global_only_cfg = load_config(domains=[], config_dir=isolated_config_dir)
+    dedup_cfg = load_config(domains=["feature", "feature"], config_dir=isolated_config_dir)
+
+    # 검증 (Assert) — 빈 도메인 폴더는 자동 탐색 시 None으로 스킵됨
+    assert auto_cfg.feature is not None
+    assert auto_cfg.pipeline is None
+    assert auto_cfg.dataset is None
+    assert auto_cfg.model is None
+    assert global_only_cfg.feature is None
+    assert dedup_cfg.feature is not None
+    assert dedup_cfg.feature.target.target_name == "target_20d"
+
+
+@pytest.mark.parametrize("bad_domains", ["feature", b"feature", {"feature"}, ["unknown_domain"]])
+def test_invalid_domains_argument_raises_invalid_domains(
+    isolated_config_dir: Path,
+    bad_domains: Any,
+) -> None:
+    # 준비 (Arrange) — parametrize 비정상 domains 입력 사용
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(domains=bad_domains, config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.INVALID_DOMAINS
+
+
+def test_missing_global_config_raises_domain_not_found(tmp_path: Path) -> None:
+    # 준비 (Arrange)
+    empty_dir = tmp_path / "no_global"
+    _write_yaml(empty_dir / "env" / "dev.yaml", MINIMAL_DEV_YAML)
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(config_dir=empty_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.DOMAIN_NOT_FOUND
+
+
+def test_missing_or_empty_explicit_domain_raises_domain_not_found(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    (isolated_config_dir / "dataset").mkdir()
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_missing:
+        load_config(domains=["feature"], config_dir=isolated_config_dir)
+    with pytest.raises(ConfigurationError) as exc_empty_dir:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_missing.value.error_code == ConfigErrorCode.DOMAIN_NOT_FOUND
+    assert exc_missing.value.details["key_name"] == "feature"
+    assert exc_empty_dir.value.error_code == ConfigErrorCode.DOMAIN_NOT_FOUND
+    assert exc_empty_dir.value.details["key_name"] == "dataset"
+
+
+def test_promoted_folder_recursive_merge_skips_empty_yaml_and_ignores_root_yml(tmp_path: Path) -> None:
+    # 준비 (Arrange) — global/·dataset/ 승격 폴더 및 도메인명과 동일한 루트 구버전 model.yml 공존
+    config_root = tmp_path / "configs"
+    _write_yaml(config_root / "global" / "01_base.yaml", "global:\n  seed: 99\n")
+    _write_yaml(config_root / "global" / "02_log.yaml", "global:\n  logging:\n    level: 'INFO'\n")
+    _write_yaml(config_root / "global" / "03_empty.yaml", "# comment only\n")
+    _write_yaml(config_root / "dataset" / "sub" / "a.yaml", "dataset:\n  split:\n    train: 0.8\n")
+    _write_yaml(config_root / "dataset" / "sub" / "b.yaml", "dataset:\n  split:\n    test: 0.2\n")
+    _write_yaml(config_root / "model.yml", "broken: [unclosed\n")
+    _write_yaml(config_root / "env" / "dev.yaml", MINIMAL_DEV_YAML)
+
+    # 실행 (Act)
+    auto_cfg = load_config(config_dir=config_root)
+    with pytest.raises(ConfigurationError) as exc_legacy_only:
+        load_config(domains=["model"], config_dir=config_root)
+
+    # 검증 (Assert) — 루트 model.yml은 자동 탐색·명시 로드 모두에서 무시됨
+    assert auto_cfg.global_config.seed == 99
+    assert auto_cfg.global_config.logging.level == "DEBUG"
+    assert auto_cfg.dataset == {"split": {"train": 0.8, "test": 0.2}}
+    assert auto_cfg.model is None
+    assert exc_legacy_only.value.error_code == ConfigErrorCode.DOMAIN_NOT_FOUND
+
+
+def test_ambiguous_single_file_and_folder_raises_error(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "dataset.yaml", "dataset:\n  a: 1\n")
+    _write_yaml(isolated_config_dir / "dataset" / "b.yaml", "dataset:\n  b: 2\n")
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.AMBIGUOUS_DOMAIN_CONFIG
+
+
+def test_misplaced_yml_inside_promoted_folder_raises_unsupported_extension(
+    isolated_config_dir: Path,
+) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "dataset" / "valid.yaml", "dataset:\n  a: 1\n")
+    bad_yml = _write_yaml(isolated_config_dir / "dataset" / "sub" / "legacy.YML", "dataset:\n  b: 2\n")
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.UNSUPPORTED_YAML_EXTENSION
+    assert exc_info.value.details["file_path"] == str(bad_yml)
+
+
+def test_sibling_key_conflict_in_promoted_folder_raises_key_conflict(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "dataset" / "a.yaml", "dataset:\n  split:\n    ratio: 0.8\n")
+    _write_yaml(isolated_config_dir / "dataset" / "b.yaml", "dataset:\n  split:\n    ratio: 0.7\n")
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.KEY_CONFLICT
+    assert exc_info.value.details["key_name"] == "dataset.split.ratio"
+
+
+def test_domain_single_file_wrong_type_or_broken_symlink_raises_invalid_config_path(
+    isolated_config_dir: Path,
     tmp_path: Path,
 ) -> None:
-    """파일 부재, OSError(디렉토리 열기), UnicodeDecodeError, YAMLError, 비-dict 루트, 네임스페이스 불일치를 검증한다."""
-    # Arrange: global.yaml 미존재 디렉토리 및 global.yaml이 디렉토리(IsADirectoryError)인 경우 준비
-    empty_dir = tmp_path / "empty"
-    empty_dir.mkdir()
-    dir_as_file = tmp_path / "dir_as_global"
-    (dir_as_file / "global.yaml").mkdir(parents=True)
+    # 준비 (Arrange) — single_file 위치에 디렉토리(dataset.yaml) 및 깨진 심볼릭 링크(model.yaml) 배치
+    (isolated_config_dir / "dataset.yaml").mkdir()
+    (isolated_config_dir / "model.yaml").symlink_to(tmp_path / "missing_target.yaml")
 
-    # Act / Assert: 1) 필수 global.yaml 및 env 파일 미존재
-    with pytest.raises(ConfigurationError):
-        load_config(config_dir=empty_dir)
-    with pytest.raises(ConfigurationError):
-        load_config(env="staging", config_dir=sample_config_dir)
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_dir:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+    with pytest.raises(ConfigurationError) as exc_broken_link:
+        load_config(domains=["model"], config_dir=isolated_config_dir)
 
-    # Act / Assert: 2) 모킹 없는 실제 OSError(IsADirectoryError) 원인 체이닝
-    with pytest.raises(ConfigurationError) as exc_os:
-        load_config(config_dir=dir_as_file)
-    assert isinstance(exc_os.value.__cause__, OSError)
-
-    # Act / Assert: 3) 잘못된 UTF-8 바이트(UnicodeDecodeError) 및 YAML 문법 오류(YAMLError) 체이닝
-    (sample_config_dir / "feature.yaml").write_bytes(b"\xff\xfe\x80\x81")
-    with pytest.raises(ConfigurationError) as exc_unicode:
-        load_config(domains=["feature"], config_dir=sample_config_dir)
-    assert isinstance(exc_unicode.value.__cause__, UnicodeDecodeError)
-
-    _write_yaml(sample_config_dir / "feature.yaml", "feature:\n  broken: [1, 2\n")
-    with pytest.raises(ConfigurationError) as exc_yaml:
-        load_config(domains=["feature"], config_dir=sample_config_dir)
-    assert isinstance(exc_yaml.value.__cause__, yaml.YAMLError)
-
-    # Act / Assert: 4) 비-dict 루트 및 최상위 네임스페이스 불일치(도메인/env 파일)
-    _write_yaml(sample_config_dir / "feature.yaml", "- item1\n- item2\n")
-    with pytest.raises(ConfigurationError):
-        load_config(domains=["feature"], config_dir=sample_config_dir)
-
-    _write_yaml(sample_config_dir / "feature.yaml", "wrong_root:\n  a: 1\n")
-    with pytest.raises(ConfigurationError):
-        load_config(domains=["feature"], config_dir=sample_config_dir)
-
-    _write_yaml(sample_config_dir / "env" / "dev.yaml", "env: prod\nglobal:\n  seed: 1\n")
-    with pytest.raises(ConfigurationError):
-        load_config(domains=[], config_dir=sample_config_dir)
+    # 검증 (Assert)
+    assert exc_dir.value.error_code == ConfigErrorCode.INVALID_CONFIG_PATH
+    assert exc_broken_link.value.error_code == ConfigErrorCode.INVALID_CONFIG_PATH
 
 
-def test_load_config_sibling_domain_file_collisions(sample_config_dir: Path) -> None:
-    """폴더 승격 도메인의 형제 파일 간 말단 키 중복과 dict/비-dict 구조 충돌을 검증한다."""
-    # Arrange: 1) 말단 키 중복 파일 작성
-    dup_file = _write_yaml(
-        sample_config_dir / "pipeline" / "extractors" / "kis_dup.yaml",
-        "pipeline:\n  extractors:\n    kis:\n      timeout: 60\n",
-    )
-
-    # Act / Assert: 말단 키 충돌 경로 명시 확인 후 파일 제거
-    with pytest.raises(ConfigurationError) as exc_leaf:
-        load_config(domains=["pipeline"], config_dir=sample_config_dir)
-    assert "pipeline.extractors.kis.timeout" in str(exc_leaf.value)
-    dup_file.unlink()
-
-    # Arrange: 2) dict와 스칼라 구조 충돌 파일 작성
-    _write_yaml(
-        sample_config_dir / "pipeline" / "extractors" / "kis_struct.yaml",
-        'pipeline:\n  extractors: "invalid_scalar"\n',
-    )
-
-    # Act / Assert: 구조 충돌 경로 명시 확인
-    with pytest.raises(ConfigurationError) as exc_struct:
-        load_config(domains=["pipeline"], config_dir=sample_config_dir)
-    assert "pipeline.extractors" in str(exc_struct.value)
-
-
-@pytest.mark.parametrize("bad_overrides", [["global.seed"], []])
-def test_load_config_non_dict_overrides_raise(
-    sample_config_dir: Path,
-    bad_overrides: Any,
+def test_domain_dir_wrong_type_or_broken_symlink_raises_invalid_config_path(
+    isolated_config_dir: Path,
+    tmp_path: Path,
 ) -> None:
-    """overrides가 dict가 아닌 경우(truthy/falsy 대표 동등 클래스) ConfigurationError를 검증한다."""
-    # Arrange / Act / Assert: 비-dict overrides 유입 차단 확인
-    with pytest.raises(ConfigurationError):
-        load_config(
-            env="dev",
-            domains=["pipeline"],
-            overrides=bad_overrides,
-            config_dir=sample_config_dir,
-        )
+    # 준비 (Arrange) — domain_dir 위치에 일반 파일(dataset) 및 깨진 심볼릭 링크(model) 배치
+    (isolated_config_dir / "dataset").write_text("not a dir", encoding="utf-8")
+    (isolated_config_dir / "model").symlink_to(tmp_path / "missing_dir")
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_file:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+    with pytest.raises(ConfigurationError) as exc_broken_dir_link:
+        load_config(domains=["model"], config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_file.value.error_code == ConfigErrorCode.INVALID_CONFIG_PATH
+    assert exc_broken_dir_link.value.error_code == ConfigErrorCode.INVALID_CONFIG_PATH
+
+
+def test_inner_broken_symlink_blocked_and_valid_symlink_allowed(
+    isolated_config_dir: Path,
+    tmp_path: Path,
+) -> None:
+    # 준비 (Arrange)
+    broken_dir = isolated_config_dir / "dataset"
+    broken_dir.mkdir()
+    (broken_dir / "broken.yaml").symlink_to(tmp_path / "does_not_exist.yaml")
+
+    valid_dir = isolated_config_dir / "model"
+    valid_dir.mkdir()
+    real_target = _write_yaml(tmp_path / "external_model.yaml", "model:\n  linked: true\n")
+    (valid_dir / "linked.yaml").symlink_to(real_target)
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_broken:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+    valid_cfg = load_config(domains=["model"], config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_broken.value.error_code == ConfigErrorCode.INVALID_CONFIG_PATH
+    assert valid_cfg.model == {"linked": True}
+
+
+# ==============================================================================
+# 3. YAML 파싱 · 최상위 네임스페이스 · 환경 필터링 계약
+# ==============================================================================
+def test_missing_env_file_raises_file_not_found_with_cause(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    missing_env = "staging"
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(env=missing_env, config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.FILE_NOT_FOUND
+    assert isinstance(exc_info.value.__cause__, FileNotFoundError)
+
+
+def test_yaml_syntax_and_utf8_decode_errors_raise_yaml_load_error(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "env" / "broken.yaml", "global:\n  logging: [unclosed\n")
+    bad_utf8 = isolated_config_dir / "env" / "badbytes.yaml"
+    bad_utf8.write_bytes(b"\xff\xfe\x00invalid")
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_syntax:
+        load_config(env="broken", config_dir=isolated_config_dir)
+    with pytest.raises(ConfigurationError) as exc_utf8:
+        load_config(env="badbytes", config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_syntax.value.error_code == ConfigErrorCode.YAML_LOAD_ERROR
+    assert isinstance(exc_syntax.value.__cause__, yaml.YAMLError)
+    assert exc_utf8.value.error_code == ConfigErrorCode.YAML_LOAD_ERROR
+    assert isinstance(exc_utf8.value.__cause__, UnicodeDecodeError)
 
 
 @pytest.mark.parametrize(
-    "invalid_overrides",
+    "bad_yaml",
     [
-        {123: "non-str-root"},
-        {"global": {456: "non-str-nested"}},
-        {"": 1},
-        {"global..seed": 1},
-        {"global. logging.level": "DEBUG"},
-        {"global.logging": "scalar", "global.logging.level": "DEBUG"},
-        {"global.logging.level": "DEBUG", "global.logging": "scalar"},
-        {"global": {"logging": {"level": "DEBUG"}}, "global.logging": {"level": {"nested": 1}}},
-        {"env": "prod"},
-        {"feature.normalize": True},
+        "- item1\n- item2\n",
+        "dataset:\n",
+        "dataset: 'scalar_value'\n",
     ],
 )
-def test_load_config_invalid_overrides_raise(
-    sample_config_dir: Path,
-    invalid_overrides: dict[Any, Any],
+def test_invalid_domain_yaml_structure_raises_invalid_yaml_structure(
+    isolated_config_dir: Path,
+    bad_yaml: str,
 ) -> None:
-    """오버라이드 키 형식 오류, 경로 구조 충돌, 예약어('env') 및 비활성 도메인 유입을 검증한다."""
-    # Arrange / Act / Assert: 각 고유 분기별 ConfigurationError 발생 확인
-    with pytest.raises(ConfigurationError):
-        load_config(
-            env="dev",
-            domains=["pipeline"],
-            overrides=invalid_overrides,
-            config_dir=sample_config_dir,
-        )
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "dataset.yaml", bad_yaml)
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.INVALID_YAML_STRUCTURE
 
 
-def test_load_config_wraps_pydantic_validation_error(sample_config_dir: Path) -> None:
-    """최종 Pydantic ValidationError가 원인 체이닝과 함께 ConfigurationError로 래핑되는지 검증한다."""
-    # Arrange / Act / Assert: 1) 잘못된 필드 값 오버라이드 시 ValidationError 체이닝 확인
-    with pytest.raises(ConfigurationError) as exc_level:
-        load_config(
-            env="dev",
-            domains=[],
-            overrides={"global.logging.level": "INVALID_LEVEL"},
-            config_dir=sample_config_dir,
-        )
-    assert isinstance(exc_level.value.__cause__, ValidationError)
+def test_unexpected_namespace_in_domain_and_env_yaml_raises_invalid_namespace(
+    isolated_config_dir: Path,
+) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "dataset.yaml", "feature:\n  x: 1\n")
+    _write_yaml(isolated_config_dir / "env" / "bad_ns.yaml", "unknown_section:\n  a: 1\n")
 
-    # Arrange / Act / Assert: 2) 빈 global.yaml로 필수 global 섹션 누락 시 ValidationError 체이닝 확인
-    _write_yaml(sample_config_dir / "global.yaml", "")
-    _write_yaml(sample_config_dir / "env" / "dev.yaml", "{}\n")
-    with pytest.raises(ConfigurationError) as exc_missing:
-        load_config(env="dev", domains=[], config_dir=sample_config_dir)
-    assert isinstance(exc_missing.value.__cause__, ValidationError)
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_domain:
+        load_config(domains=["dataset"], config_dir=isolated_config_dir)
+    with pytest.raises(ConfigurationError) as exc_env:
+        load_config(env="bad_ns", domains=[], config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_domain.value.error_code == ConfigErrorCode.INVALID_NAMESPACE
+    assert exc_env.value.error_code == ConfigErrorCode.INVALID_NAMESPACE
+
+
+def test_env_yaml_scalar_section_rejected_and_empty_file_allowed(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "env" / "scalar.yaml", "global: 123\n")
+    _write_yaml(isolated_config_dir / "env" / "empty.yaml", "# empty env file\n")
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_scalar:
+        load_config(env="scalar", config_dir=isolated_config_dir)
+    empty_cfg = load_config(env="empty", config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_scalar.value.error_code == ConfigErrorCode.INVALID_YAML_STRUCTURE
+    assert empty_cfg.global_config.logging.level == "INFO"
+
+
+def test_env_yaml_skips_null_sections_and_filters_inactive_namespaces(
+    isolated_config_dir: Path,
+) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "feature.yaml", MINIMAL_FEATURE_YAML)
+    _write_yaml(
+        isolated_config_dir / "env" / "dev.yaml",
+        (
+            "global:\n"
+            "feature:\n"
+            "  target:\n"
+            "    enabled: false\n"
+            "dataset:\n"
+            "  injected: true\n"
+        ),
+    )
+
+    # 실행 (Act)
+    global_only = load_config(domains=[], config_dir=isolated_config_dir)
+    auto_loaded = load_config(domains=None, config_dir=isolated_config_dir)
+
+    # 검증 (Assert) — 비활성/미구축 네임스페이스는 env 파일에서 침묵 주입되지 않음
+    assert global_only.global_config.logging.level == "INFO"
+    assert global_only.feature is None
+    assert global_only.dataset is None
+    assert auto_loaded.feature is not None
+    assert auto_loaded.feature.target.enabled is False
+    assert auto_loaded.dataset is None
+
+
+# ==============================================================================
+# 4. 런타임 overrides 우선순위 · 신규 키 추가 · 충돌 차단 · 깊은 복사 격리
+# ==============================================================================
+def test_runtime_overrides_precedence_nested_dotted_keys_new_key_and_isolation(
+    isolated_config_dir: Path,
+) -> None:
+    # 준비 (Arrange)
+    _write_yaml(isolated_config_dir / "dataset.yaml", "dataset:\n  tags: ['base']\n")
+    caller_tags = ["override_tag"]
+    caller_overrides: dict[str, Any] = {
+        "global": {"logging.level": "ERROR", "seed": 123},
+        "dataset.tags": caller_tags,
+        "dataset.added_key": "new_value",
+    }
+
+    # 실행 (Act)
+    cfg = load_config(domains=["dataset"], overrides=caller_overrides, config_dir=isolated_config_dir)
+    caller_tags.append("mutated_after_load")
+
+    # 검증 (Assert) — overrides > env > base, 신규 키 주입, 형제 키 보존 및 호출자 가변 컬렉션 격리
+    assert cfg.global_config.logging.level == "ERROR"
+    assert cfg.global_config.logging.filename == "custom.log"
+    assert cfg.global_config.seed == 123
+    assert cfg.dataset == {"tags": ["override_tag"], "added_key": "new_value"}
+
+
+def test_empty_overrides_is_noop(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    empty_overrides: dict[str, Any] = {}
+
+    # 실행 (Act)
+    cfg = load_config(overrides=empty_overrides, config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert cfg.global_config.logging.level == "DEBUG"
+
+
+@pytest.mark.parametrize(
+    ("bad_overrides", "expected_key"),
+    [
+        (["global.seed=1"], None),
+        ({"": 1}, None),
+        ({123: 1}, None),
+        ({"global..seed": 1}, "global..seed"),
+        ({"global": {"a..b": 1}}, "global.a..b"),
+        ({"global. logging.level": "ERROR"}, "global. logging.level"),
+        ({"global": None}, "global"),
+    ],
+)
+def test_invalid_overrides_syntax_or_type_raises_invalid_override(
+    isolated_config_dir: Path,
+    bad_overrides: Any,
+    expected_key: str | None,
+) -> None:
+    # 준비 (Arrange) — parametrize 비정상 overrides 입력 및 기대 key_name 사용
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(overrides=bad_overrides, config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.INVALID_OVERRIDE
+    assert exc_info.value.details.get("key_name") == expected_key
+
+
+@pytest.mark.parametrize(
+    "disallowed_overrides",
+    [
+        {"env": "prod"},
+        {"feature.target.enabled": False},
+    ],
+)
+def test_disallowed_or_inactive_namespace_override_is_blocked(
+    isolated_config_dir: Path,
+    disallowed_overrides: dict[str, Any],
+) -> None:
+    # 준비 (Arrange) — feature.yaml은 존재하나 domains=[]로 비활성화
+    _write_yaml(isolated_config_dir / "feature.yaml", MINIMAL_FEATURE_YAML)
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(domains=[], overrides=disallowed_overrides, config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.DISALLOWED_OVERRIDE_NAMESPACE
+
+
+@pytest.mark.parametrize(
+    ("conflicting_overrides", "expected_key"),
+    [
+        ({"global.seed": 1, "global": {"seed": 2}}, "global.seed"),
+        ({"global": {"seed": 2}, "global.seed": 1}, "global.seed"),
+        ({"global.logging": "bad", "global.logging.level": "INFO"}, "global.logging"),
+        ({"global.logging.level": "INFO", "global.logging": "bad"}, "global.logging"),
+    ],
+)
+def test_duplicate_leaf_and_structural_override_conflicts_raise_override_conflict(
+    isolated_config_dir: Path,
+    conflicting_overrides: dict[str, Any],
+    expected_key: str,
+) -> None:
+    # 준비 (Arrange) — parametrize 충돌 overrides 입력 사용
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(overrides=conflicting_overrides, config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.OVERRIDE_CONFLICT
+    assert exc_info.value.details["key_name"] == expected_key
+
+
+# ==============================================================================
+# 5. 최종 스키마 래핑 · 불변성 · 무상태 재호출 독립성
+# ==============================================================================
+def test_schema_validation_failure_wraps_pydantic_error(isolated_config_dir: Path) -> None:
+    # 준비 (Arrange)
+    invalid_override = {"global.logging.level": "INVALID_LEVEL"}
+
+    # 실행 (Act)
+    with pytest.raises(ConfigurationError) as exc_info:
+        load_config(overrides=invalid_override, config_dir=isolated_config_dir)
+
+    # 검증 (Assert)
+    assert exc_info.value.error_code == ConfigErrorCode.SCHEMA_VALIDATION
+    assert isinstance(exc_info.value.__cause__, ValidationError)
+
+
+def test_load_config_is_stateless_and_returns_frozen_config_manager(
+    isolated_config_dir: Path,
+) -> None:
+    # 준비 (Arrange) — 격리 설정 디렉토리 픽스처 사용
+    # 실행 (Act)
+    dev_cfg = load_config(env="dev", config_dir=isolated_config_dir)
+    prod_cfg = load_config(env="prod", config_dir=isolated_config_dir)
+    with pytest.raises(ValidationError) as exc_frozen:
+        dev_cfg.env = "mutated"  # type: ignore[misc]
+
+    # 검증 (Assert)
+    assert isinstance(dev_cfg, ConfigManager)
+    assert dev_cfg.global_config.logging.level == "DEBUG"
+    assert prod_cfg.global_config.logging.level == "WARNING"
+    assert exc_frozen.value.error_count() >= 1
