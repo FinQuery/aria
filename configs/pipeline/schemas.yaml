@@ -14,7 +14,7 @@ pipeline:
     # [1] KIS 국내 주가지수 일봉 (KOSPI / KOSDAQ / VKOSPI)
     # --------------------------------------------------------------------------
     kis_domestic_index:
-      provider: "kis"
+      provider: "KIS"
       payload_type: "dict"
       explode_targets: ["output1", "output2"]
       drop_columns: ["rt_cd", "msg_cd", "msg1", "msg_detail"]
@@ -38,7 +38,7 @@ pipeline:
     # [2] KIS 해외 주가지수 및 해외 환율 일봉 (FHKST03030100, ovrs_nmix_*)
     # --------------------------------------------------------------------------
     kis_overseas_index:
-      provider: "kis"
+      provider: "KIS"
       payload_type: "dict"
       explode_targets: ["output1", "output2"]
       drop_columns: ["rt_cd", "msg_cd", "msg1", "msg_detail"]
@@ -59,7 +59,7 @@ pipeline:
     # [3] KIS 해외 원자재·상품 근월물 일봉 (FHKST03030100, ovrs_prod_*)
     # --------------------------------------------------------------------------
     kis_overseas_commodity:
-      provider: "kis"
+      provider: "KIS"
       payload_type: "dict"
       explode_targets: ["output1", "output2"]
       drop_columns: ["rt_cd", "msg_cd", "msg1", "msg_detail"]
@@ -80,7 +80,7 @@ pipeline:
     # [4] FRED 거시경제 시계열 공통
     # --------------------------------------------------------------------------
     fred_series:
-      provider: "fred"
+      provider: "FRED"
       payload_type: "dict"
       explode_targets: ["observations"]
       drop_columns:
@@ -104,7 +104,7 @@ pipeline:
     # [5] ECOS 한국은행 경제통계 시계열 공통
     # --------------------------------------------------------------------------
     ecos_series:
-      provider: "ecos"
+      provider: "ECOS"
       payload_type: "dict"
       explode_targets: ["StatisticSearch"]
       drop_columns: []
@@ -116,7 +116,7 @@ pipeline:
     # [6] UPBIT 가상자산 일봉 캔들 공통
     # --------------------------------------------------------------------------
     upbit_candle:
-      provider: "upbit"
+      provider: "UPBIT"
       payload_type: "list" # 최상위 JSON 배열 응답 (기존 매직 문자열 "0" 제거)
       explode_targets: []
       drop_columns: []
@@ -136,7 +136,7 @@ pipeline:
     # [7~10] 향후 활성화 예정 자산군 스키마 초안 (equity / derivatives)
     # --------------------------------------------------------------------------
     kis_domestic_equity:
-      provider: "kis"
+      provider: "KIS"
       payload_type: "dict"
       explode_targets: ["output2"] # TODO: KIS 국내 개별주식 API 활성화 전 응답 필드 확정 필요
       drop_columns: ["rt_cd", "msg_cd", "msg1", "msg_detail"]
@@ -150,7 +150,7 @@ pipeline:
         acml_tr_pbmn: { name: "trading_value", type: "float64" }
 
     kis_overseas_equity:
-      provider: "kis"
+      provider: "KIS"
       payload_type: "dict"
       explode_targets: ["output2"] # TODO: KIS 해외 개별주식 API 활성화 전 응답 필드 확정 필요
       drop_columns: ["rt_cd", "msg_cd", "msg1", "msg_detail"]
@@ -164,7 +164,7 @@ pipeline:
         tamt: { name: "trading_value", type: "float64" }
 
     kis_domestic_derivatives:
-      provider: "kis"
+      provider: "KIS"
       payload_type: "dict"
       explode_targets: ["output2"] # TODO: KIS 국내 선물/옵션 API 활성화 전 응답 필드 확정 필요
       drop_columns: ["rt_cd", "msg_cd", "msg1", "msg_detail"]
@@ -178,7 +178,7 @@ pipeline:
         acml_tr_pbmn: { name: "trading_value", type: "float64" }
 
     kis_overseas_derivatives:
-      provider: "kis"
+      provider: "KIS"
       payload_type: "dict"
       explode_targets: ["output2"] # TODO: KIS 해외 선물/옵션 API 활성화 전 응답 필드 확정 필요
       drop_columns: ["rt_cd", "msg_cd", "msg1", "msg_detail"]
